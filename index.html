@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="The Silent Shutter by Nirob — convocation, tournament and portrait photography and cinematic reels in Dhaka, Bangladesh. Silent moments, honest stories.">
 <link rel="icon" type="image/png" href="assets/df2113eed72703de.png">
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="assets/4478c9b8e9222e1b.jpg 640w, assets/c4d7b3d8e26cf731.jpg 800w, assets/5392b8ee52400c36.jpg 1200w" imagesizes="(max-width:760px) 230px, 1100px">
+<link rel="preload" as="image" fetchpriority="high" href="assets/2e25fc152d51bb93.jpg">
 <title>The Silent Shutter — Nirob · Dhaka Photographer &amp; Cinematic Reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@
      load event needed. Only a picture that finally fails after
      its capped retries gets the tap-to-retry pill below. */
   .img-loading,.img-failed{position:relative;background-color:#241d13}
-  .hero-media.img-loading,.hero-media.img-failed{position:absolute}
+  .hero-slide.img-loading,.hero-slide.img-failed{position:relative}
   .video-thumb.img-loading,.video-thumb.img-failed{position:absolute}
   .img-failed::after{
     content:"Couldn’t load — tap to retry";
@@ -123,21 +123,199 @@
     .topnav a.book{padding:10px 8px;font-size:10px}
   }
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero-media{position:absolute;inset:0}
-  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-  .hero-media::after{
-    content:"";position:absolute;inset:0;
+  /* ---------- hero slider ----------
+     Full-screen portrait slides, mobile first: swipe moves
+     between slides, the headline lives on the first slide only
+     and every later slide carries just a small caption low on
+     the frame — faces stay clear. Every photograph shows its
+     whole real frame at its own size: never zoomed, never
+     cropped. Where the screen is taller or wider than the
+     picture, a soft blurred fill of the same picture sits
+     behind it (above/below on a phone, at the sides on a
+     laptop) instead of the photo being stretched to fill. */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+    touch-action:pan-y;cursor:grab;background:#141310;
+  }
+  .hero.is-dragging{cursor:grabbing}
+  .hero-track{
+    position:absolute;inset:0;display:flex;will-change:transform;
+    transition:transform .65s cubic-bezier(.22,.61,.21,1);
+  }
+  .hero.is-dragging .hero-track{transition:none}
+  .hero-slide{
+    position:relative;flex:0 0 100%;height:100%;margin:0;overflow:hidden;
+    background:#141310;
+  }
+  /* Blurred fill behind the uncropped photo. It is only switched
+     on (.is-fill, set by the slider script for the slide being
+     looked at and its neighbour) so a slow connection still
+     spends itself on the first picture first — the fill reuses
+     the same compressed file, so it costs no extra download. */
+  .hero-slide.is-fill::before{
+    content:"";position:absolute;inset:-48px;
+    background:var(--fill) center/cover no-repeat;
+    filter:blur(30px) brightness(.58) saturate(1.05);
+  }
+  .hero-slide img{
+    position:relative;z-index:1;
+    width:100%;height:100%;object-fit:contain;
+    object-position:50% 50%;pointer-events:none;
+  }
+  /* Photos show at their original brightness — no dark wash
+     over the frame. Only a light shade low on the picture,
+     behind the caption and dots, so that text stays readable;
+     it fades out well below every face. */
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:
-      linear-gradient(to top,rgba(12,12,13,.97) 0%,rgba(12,12,13,.58) 36%,rgba(12,12,13,.08) 64%,rgba(12,12,13,.38) 100%),
-      linear-gradient(to right,rgba(12,12,13,.55),rgba(12,12,13,0) 55%);
+      linear-gradient(to top,rgba(12,12,13,.55) 0%,rgba(12,12,13,.2) 16%,rgba(12,12,13,0) 34%);
   }
   .hero-inner{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;
-    padding:120px clamp(20px,5vw,56px) clamp(40px,6vh,64px)}
+    padding:120px clamp(20px,5vw,56px) 96px;
+    transition:opacity .45s ease,transform .45s ease,visibility 0s}
+  /* Headline belongs to the first slide; later slides breathe. */
+  .hero:not(.is-first) .hero-inner{
+    opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden;
+    transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;
+  }
+  /* Small caption, low on the frame, clear of every face. */
+  .hero-caption{
+    position:absolute;z-index:2;left:clamp(20px,5vw,56px);bottom:88px;
+    max-width:min(520px,calc(100vw - 110px));pointer-events:none;
+    opacity:0;transform:translateY(10px);
+    transition:opacity .5s ease .08s,transform .5s ease .08s;
+  }
+  .hero:not(.is-first) .hero-caption{opacity:1;transform:none}
+  .hero-caption .cap-cat{
+    display:flex;align-items:center;gap:12px;margin:0 0 8px;
+    color:var(--gold-soft);font-size:11px;font-weight:700;
+    letter-spacing:.28em;text-transform:uppercase;
+    text-shadow:0 1px 12px rgba(0,0,0,.8);
+  }
+  .hero-caption .cap-cat::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+  .hero-caption .cap-text{
+    margin:0;font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(25px,3.6vw,38px);line-height:1.15;color:var(--cream);
+    text-shadow:0 2px 22px rgba(0,0,0,.75);
+  }
+  /* Controls: dots + fullscreen, thumb-sized, above the
+     mobile bottom bar so nothing hides underneath it. */
+  .hero-controls{
+    position:absolute;z-index:3;left:0;right:0;
+    bottom:max(20px,calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px));
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:0 clamp(14px,4vw,44px);pointer-events:none;
+  }
+  .hero-dots{
+    display:flex;align-items:center;gap:2px;padding:2px 10px;border-radius:999px;
+    background:rgba(10,10,11,.42);border:1px solid rgba(201,164,92,.28);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;
+  }
+  .hero-dot{
+    width:22px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;
+    display:grid;place-items:center;transition:width .35s ease;
+  }
+  .hero-dot::after{
+    content:"";width:7px;height:7px;border-radius:999px;
+    background:rgba(243,234,216,.45);transition:all .35s ease;
+  }
+  .hero-dot:hover::after{background:rgba(243,234,216,.85)}
+  .hero-dot.is-active{width:36px}
+  .hero-dot.is-active::after{width:24px;background:var(--gold)}
+  .hero-dot:focus-visible,.hero-arrow:focus-visible,.hero-fs:focus-visible{
+    outline:2px solid var(--gold);outline-offset:2px;
+  }
+  .hero-fs{
+    position:absolute;right:clamp(14px,4vw,44px);top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;cursor:pointer;pointer-events:auto;
+    display:grid;place-items:center;color:var(--cream);
+    background:rgba(10,10,11,.5);border:1px solid rgba(201,164,92,.55);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .hero-fs:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(10,10,11,.75)}
+  .hero-fs svg{display:block}
+  .hero-fs .icon-compress{display:none}
+  .hero:fullscreen .hero-fs .icon-expand,.hero:-webkit-full-screen .hero-fs .icon-expand,.hero.is-overlay .hero-fs .icon-expand{display:none}
+  .hero:fullscreen .hero-fs .icon-compress,.hero:-webkit-full-screen .hero-fs .icon-compress,.hero.is-overlay .hero-fs .icon-compress{display:block}
+  .hero:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .hero-arrow{
+    position:absolute;z-index:3;top:50%;transform:translateY(-50%);
+    width:50px;height:50px;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;color:var(--cream);
+    background:rgba(10,10,11,.42);border:1px solid rgba(201,164,92,.45);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:border-color .25s,color .25s,background .25s,opacity .3s;
+  }
+  .hero-arrow:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(10,10,11,.72)}
+  .hero-arrow.prev{left:clamp(12px,3vw,36px)}
+  .hero-arrow.next{right:clamp(12px,3vw,36px)}
+  .hero-arrow[hidden]{display:none}
+  /* True fullscreen where allowed; a full-viewport overlay
+     where the webview refuses it (same pattern as the videos).
+     Either way the bottom bar is gone, so controls drop lower. */
+  .hero:fullscreen,.hero:-webkit-full-screen{height:100%;min-height:0;background:#000}
+  .hero.is-overlay{
+    position:fixed;inset:0;z-index:200;height:100dvh;min-height:0;background:#000;
+  }
+  body.hero-overlay-open{overflow:hidden}
+  .hero:fullscreen .hero-controls,.hero:-webkit-full-screen .hero-controls,.hero.is-overlay .hero-controls{
+    bottom:max(18px,calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px));
+  }
+  .hero:fullscreen .hero-caption,.hero:-webkit-full-screen .hero-caption,.hero.is-overlay .hero-caption{bottom:84px}
+  .hero:fullscreen .hero-inner,.hero:-webkit-full-screen .hero-inner,.hero.is-overlay .hero-inner{padding-bottom:92px}
+  @media(max-width:760px){
+    /* Phone: dots sit left, fullscreen right, both clear of the
+       sticky bottom bar; caption and headline clear the dots. */
+    .hero-controls{
+      justify-content:flex-start;
+      bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .hero-dot{width:16px}
+    .hero-dot.is-active{width:28px}
+    .hero-dot.is-active::after{width:20px}
+    .hero-caption{
+      left:22px;max-width:calc(100vw - 96px);
+      bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .hero-caption .cap-text{font-size:26px}
+    .hero-arrow{width:44px;height:44px;background:rgba(10,10,11,.34)}
+    .hero-arrow.prev{left:10px}
+    .hero-arrow.next{right:10px}
+    .hero:fullscreen .hero-controls,.hero:-webkit-full-screen .hero-controls,.hero.is-overlay .hero-controls{
+      bottom:max(16px,calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px));
+    }
+    .hero:fullscreen .hero-caption,.hero:-webkit-full-screen .hero-caption,.hero.is-overlay .hero-caption{
+      bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-track,.hero-inner,.hero-caption,.hero-dot,.hero-dot::after{transition:none}
+  }
+  @media(max-width:760px){
+    /* First slide on a phone: stepped back, not close-cropped.
+       Like every slide the whole photo shows uncropped over a
+       soft blurred fill of itself, but it sits in the upper
+       frame so the headline rests below her face, on the fill. */
+    .hero-slide:first-child img,.hero-slide.is-first-clone img{object-position:50% 10%}
+  }
+  @media(min-width:761px){
+    /* First slide on a wide screen: the tall portrait stands
+       full-height at the right, headline on the dark left —
+       face and burned-in logo fully clear of the text, so this
+       one slide keeps its plain dark backdrop instead of the
+       blurred fill the later slides use. */
+    .hero-slide:first-child,.hero-slide.is-first-clone{
+      background:radial-gradient(90% 120% at 82% 40%,#262219 0%,#121214 62%);
+    }
+    .hero-slide:first-child::before,.hero-slide.is-first-clone::before{display:none}
+    .hero-slide:first-child img,.hero-slide.is-first-clone img{object-position:100% 50%}
+  }
   .hero .place{
     display:flex;align-items:center;gap:14px;color:var(--gold-soft);
     font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin:0 0 16px;
+    text-shadow:0 1px 12px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6);
   }
   .hero .place::before{content:"";width:42px;height:1px;background:var(--gold)}
   .hero h1{
@@ -189,10 +367,53 @@
 
 <main id="top">
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-media">
-      <img draggable="false" src="assets/c4d7b3d8e26cf731.jpg" srcset="assets/4478c9b8e9222e1b.jpg 640w, assets/c4d7b3d8e26cf731.jpg 800w, assets/5392b8ee52400c36.jpg 1200w" sizes="(max-width:760px) 230px, 1100px" fetchpriority="high" data-full="assets/868f6e1f0dcd2337.jpg" alt="A graduate in a black and red gown playfully placing her convocation cap on a smiling man's head, photographed outdoors on campus" width="1600" height="2420" loading="eager" decoding="async">
+  <!-- HERO SLIDER — full-screen portrait slides. It advances on
+       its own every few seconds (pausing while touched, dragged,
+       hovered, keyboard-focused or scrolled away), and swipe,
+       arrows, dots and keys move it by hand. Only the first
+       slide is eager; the rest carry a real src with native lazy
+       loading, so a slow phone connection spends itself on the
+       slide being looked at and the one coming next. The
+       headline lives on the first slide; later slides carry a
+       small caption only. -->
+  <div class="hero is-first" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="Featured photographs" tabindex="0">
+    <div class="hero-track">
+      <figure class="hero-slide" style="--pos:55% 43%;--fill:url(assets/2e25fc152d51bb93.jpg)" data-cat="Convocation" data-cap="The day it all became real." role="group" aria-roledescription="slide" aria-label="1 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/2e25fc152d51bb93.jpg" alt="A graduate in a black and red gown holding her convocation cap toward the camera, smiling" width="1080" height="1617" loading="eager" fetchpriority="high" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:50% 27%;--fill:url(assets/b013d653e1d7fd55.jpg)" data-cat="Convocation" data-cap="One last adjustment, before the moment." role="group" aria-roledescription="slide" aria-label="2 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/b013d653e1d7fd55.jpg" alt="A woman gently adjusting a graduate's convocation cap as she holds her degree" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:55% 20%;--fill:url(assets/51df0ffa6486aadc.jpg)" data-cat="Convocation" data-cap="Flowers, a degree, and that quiet smile." role="group" aria-roledescription="slide" aria-label="3 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/51df0ffa6486aadc.jpg" alt="A graduate in a black and red gown holding a bouquet and her degree, smiling at the camera" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:60% 14%;--fill:url(assets/bf6e3bf826d5faec.jpg)" data-cat="Convocation" data-cap="Held like it matters — because it does." role="group" aria-roledescription="slide" aria-label="4 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/bf6e3bf826d5faec.jpg" alt="A man in a light suit holding his convocation award, smiling at the camera" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:38% 40%;--fill:url(assets/1ca836201a812da4.jpg)" data-cat="Portrait" data-cap="Dhaka, in soft light." role="group" aria-roledescription="slide" aria-label="5 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/1ca836201a812da4.jpg" alt="Tanzila in a black and yellow saree standing on a quiet Dhaka pavement, looking to the side" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:50% 33%;--fill:url(assets/0da07949a3eed863.jpg)" data-cat="Portrait" data-cap="A quiet look, nothing forced." role="group" aria-roledescription="slide" aria-label="6 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/0da07949a3eed863.jpg" alt="Tanzila in a black and yellow saree leaning in with a calm, direct look" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:68% 33%;--fill:url(assets/7504d393381ecfb6.jpg)" data-cat="Portrait" data-cap="Turning back, just once." role="group" aria-roledescription="slide" aria-label="7 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/7504d393381ecfb6.jpg" alt="Tanzila in a black and yellow saree turning back over her shoulder on a pavement" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:50% 40%;--fill:url(assets/cb1825365a3bb3de.jpg)" data-cat="Convocation" data-cap="The degree in her hands, the day in her eyes." role="group" aria-roledescription="slide" aria-label="8 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/cb1825365a3bb3de.jpg" alt="A graduate holding her Southeast University degree and a bouquet, smiling" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:78% 59%;--fill:url(assets/aab0c25209e92a25.jpg)" data-cat="Convocation" data-cap="Cap high. Heart higher." role="group" aria-roledescription="slide" aria-label="9 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/aab0c25209e92a25.jpg" alt="A graduate raising her convocation cap high in front of the blue convocation backdrop" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:38% 46%;--fill:url(assets/d2ae84172d1c8084.jpg)" data-cat="Convocation" data-cap="One word says it all." role="group" aria-roledescription="slide" aria-label="10 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/d2ae84172d1c8084.jpg" alt="A graduate holding a phone reading Graduate toward the camera, a bouquet in her other arm" width="1067" height="1600" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:50% 27%;--fill:url(assets/2dd7a50c80b0c9cd.jpg)" data-cat="Tournament" data-cap="Friends make the best trophies." role="group" aria-roledescription="slide" aria-label="11 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/2dd7a50c80b0c9cd.jpg" alt="Two friends laughing at the tournament, one riding on the other's shoulders" width="1080" height="1620" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
+      <figure class="hero-slide" style="--pos:55% 54%;--fill:url(assets/ac8e48b144121e3a.jpg)" data-cat="Tournament" data-cap="The moment before the move." role="group" aria-roledescription="slide" aria-label="12 of 12">
+        <img draggable="false" style="aspect-ratio:auto" src="assets/ac8e48b144121e3a.jpg" alt="A footballer dribbling the ball up the field during the tournament" width="949" height="1186" loading="lazy" fetchpriority="low" decoding="async">
+      </figure>
     </div>
     <div class="hero-inner">
       <p class="place">Dhaka · Bangladesh</p>
@@ -204,7 +425,349 @@
         <a class="btn btn-ghost" href="#book">Check My Date</a>
       </div>
     </div>
+    <div class="hero-caption" aria-live="polite">
+      <p class="cap-cat"></p>
+      <p class="cap-text"></p>
+    </div>
+    <button class="hero-arrow prev" type="button" aria-label="Previous photo" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="hero-arrow next" type="button" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="hero-controls">
+      <div class="hero-dots" role="tablist" aria-label="Choose a photo"></div>
+      <button class="hero-fs" type="button" aria-label="View slider full screen">
+        <svg class="icon-expand" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        <svg class="icon-compress" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+      </button>
+    </div>
   </div>
+  <script>
+  (function(){
+    var hero = document.getElementById("hero-slider");
+    if (!hero){ return; }
+    var track = hero.querySelector(".hero-track");
+    var slides = Array.prototype.slice.call(hero.querySelectorAll(".hero-slide"));
+    var dotsWrap = hero.querySelector(".hero-dots");
+    var capWrap = hero.querySelector(".hero-caption");
+    var capCat = hero.querySelector(".cap-cat");
+    var capText = hero.querySelector(".cap-text");
+    var prevBtn = hero.querySelector(".hero-arrow.prev");
+    var nextBtn = hero.querySelector(".hero-arrow.next");
+    var fsBtn = hero.querySelector(".hero-fs");
+    var index = 0;
+    var pos = 0;
+    /* A clone of the first slide sits after the last one, so
+       advancing past the end slides smoothly into the first
+       photo again instead of rewinding through every slide;
+       the script then snaps back to the real first slide,
+       invisibly, once that move has finished. It reuses the
+       first photo's own file, so it costs no extra download,
+       and it is hidden from assistive technology. */
+    var clone = slides[0].cloneNode(true);
+    clone.classList.add("is-first-clone");
+    clone.classList.add("is-fill");
+    clone.removeAttribute("role");
+    clone.removeAttribute("aria-roledescription");
+    clone.removeAttribute("aria-label");
+    clone.setAttribute("aria-hidden", "true");
+    var cloneImg = clone.querySelector("img");
+    cloneImg.alt = "";
+    cloneImg.loading = "eager";
+    cloneImg.setAttribute("fetchpriority", "low");
+    track.appendChild(clone);
+    var dots = slides.map(function(slide, i){
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hero-dot";
+      dot.setAttribute("aria-label", "Photo " + (i + 1) + " of " + slides.length);
+      dot.addEventListener("click", function(){
+        go(i, undefined, true);
+        schedule(RESUME_MS);
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+    /* A slide's picture is asked for when the visitor heads to
+       it (and its neighbour once they are browsing) — never the
+       whole set up front on a slow connection. */
+    function loadSlide(i, pri){
+      if (i < 0 || i >= slides.length){ return; }
+      var img = slides[i].querySelector("img");
+      if (!img || (img.complete && img.naturalWidth > 0)){ return; }
+      try { img.fetchPriority = pri; } catch (e) {}
+      img.setAttribute("fetchpriority", pri);
+      img.loading = "eager";
+    }
+    /* The blurred fill behind a slide reuses that slide's own
+       file, but a CSS background would still be fetched the
+       moment it applies — so it is only switched on for a slide
+       the visitor is looking at or heading to, never for the
+       whole set up front. */
+    function markFill(i){
+      if (i < 0 || i >= slides.length){ return; }
+      slides[i].classList.add("is-fill");
+    }
+    function go(i, physical, manual){
+      /* If the loop clone is on screen and the visitor moves
+         by hand, settle onto the real first slide first. */
+      if (pos !== index && typeof physical !== "number"){ snap(); }
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      pos = typeof physical === "number" ? physical : index;
+      track.style.transform = "translateX(" + (-pos * 100) + "%)";
+      hero.classList.toggle("is-first", index === 0);
+      slides.forEach(function(slide, j){
+        if (j === index){ slide.removeAttribute("aria-hidden"); }
+        else { slide.setAttribute("aria-hidden", "true"); }
+      });
+      dots.forEach(function(dot, j){
+        dot.classList.toggle("is-active", j === index);
+        if (j === index){ dot.setAttribute("aria-current", "true"); }
+        else { dot.removeAttribute("aria-current"); }
+      });
+      prevBtn.hidden = index === 0;
+      /* Captions are announced only for moves the visitor made
+         themselves, never for the auto-advance. */
+      capWrap.setAttribute("aria-live", manual ? "polite" : "off");
+      capCat.textContent = slides[index].getAttribute("data-cat") || "";
+      capText.textContent = slides[index].getAttribute("data-cap") || "";
+      markFill(index);
+      loadSlide(index, "high");
+      /* Ready the next photo — the one auto-advance or a swipe
+         will bring in — a beat later, so on a slow connection
+         it never competes with the photo being looked at. */
+      var nxt = (index + 1) % slides.length;
+      setTimeout(function(){
+        markFill(nxt);
+        loadSlide(nxt, "auto");
+      }, index === 0 ? 900 : 300);
+    }
+    /* Auto-advance: every 4 seconds the slider moves to the
+       next photo on its own, looping from the last back to
+       the first. It pauses while a finger or mouse holds or
+       drags a slide, while the mouse hovers over it, while it
+       is keyboard-focused, while it is scrolled off screen or
+       the tab is hidden, and for visitors who prefer reduced
+       motion. After any manual move it rests a little longer,
+       then resumes. It never slides to a photo that has not
+       arrived yet — on a slow connection the current photo
+       simply stays in front a little longer. */
+    var AUTO_MS = 4000, RESUME_MS = 6000;
+    var autoTimer = null, snapTimer = null;
+    var inView = true, hovering = false, focusPaused = false;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function schedule(delay){
+      clearTimeout(autoTimer);
+      if (reduceMotion.matches || slides.length < 2){ return; }
+      autoTimer = setTimeout(tick,
+        typeof delay === "number" ? delay : AUTO_MS);
+    }
+    function stopAuto(){
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    function snap(){
+      clearTimeout(snapTimer);
+      snapTimer = null;
+      if (pos === index){ return; }
+      track.style.transition = "none";
+      pos = index;
+      track.style.transform = "translateX(" + (-pos * 100) + "%)";
+      void track.offsetWidth;
+      track.style.transition = "";
+    }
+    function advance(manual){
+      if (index < slides.length - 1){
+        go(index + 1, undefined, manual);
+      } else {
+        go(0, slides.length, manual);
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(snap, 720);
+      }
+    }
+    function tick(){
+      if (document.hidden || !inView || hovering || focusPaused || dragging
+          || document.body.classList.contains("in-screen-view")
+          || document.body.classList.contains("video-overlay-open")
+          || document.querySelector("dialog[open]")){
+        schedule(1500);
+        return;
+      }
+      var nxt = (index + 1) % slides.length;
+      markFill(nxt);
+      loadSlide(nxt, "high");
+      var curImg = slides[index].querySelector("img");
+      var nxtImg = slides[nxt].querySelector("img");
+      if ((curImg && !curImg.complete) || (nxtImg && !nxtImg.complete)){
+        schedule(700);
+        return;
+      }
+      advance(false);
+      schedule();
+    }
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        if (inView){ schedule(); } else { stopAuto(); }
+      }, { threshold: 0.35 }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ stopAuto(); } else { schedule(); }
+    });
+    if (reduceMotion.addEventListener){
+      reduceMotion.addEventListener("change", function(){
+        if (reduceMotion.matches){ stopAuto(); } else { schedule(); }
+      });
+    }
+    hero.addEventListener("pointerenter", function(e){
+      if (e.pointerType !== "mouse"){ return; }
+      hovering = true;
+      stopAuto();
+    });
+    hero.addEventListener("pointerleave", function(e){
+      if (e.pointerType !== "mouse"){ return; }
+      hovering = false;
+      schedule();
+    });
+    hero.addEventListener("focusin", function(e){
+      var keyboard = false;
+      try { keyboard = e.target.matches(":focus-visible"); } catch (err) {}
+      if (keyboard){
+        focusPaused = true;
+        stopAuto();
+      }
+    });
+    hero.addEventListener("focusout", function(e){
+      if (!hero.contains(e.relatedTarget)){
+        focusPaused = false;
+        schedule();
+      }
+    });
+    prevBtn.addEventListener("click", function(){
+      go(index - 1, undefined, true);
+      schedule(RESUME_MS);
+    });
+    nextBtn.addEventListener("click", function(){
+      advance(true);
+      schedule(RESUME_MS);
+    });
+    hero.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft"){
+        e.preventDefault();
+        go(index - 1, undefined, true);
+      } else if (e.key === "ArrowRight"){
+        e.preventDefault();
+        advance(true);
+      } else if (e.key === "Home"){
+        e.preventDefault();
+        go(0, undefined, true);
+      } else if (e.key === "End"){
+        e.preventDefault();
+        go(slides.length - 1, undefined, true);
+      } else {
+        return;
+      }
+      schedule(RESUME_MS);
+    });
+    /* Swipe / mouse drag. Vertical movement still scrolls the
+       page (touch-action: pan-y); a mostly-horizontal pull
+       takes over the track and snaps to the nearest slide. */
+    var startX = 0, startY = 0, dx = 0, dragging = false, suppressClick = false;
+    hero.addEventListener("pointerdown", function(e){
+      if (e.target.closest && e.target.closest("button, a")){ return; }
+      /* Holding a slide to look at it pauses auto-advance;
+         it resumes a few seconds after release. */
+      snap();
+      stopAuto();
+      startX = e.clientX; startY = e.clientY; dx = 0; dragging = false;
+      /* A touch on the slider means a swipe may be coming:
+         ready the neighbours (photo + blurred fill) so the
+         slide being pulled in is already whole. */
+      markFill(index - 1); markFill(index + 1);
+      loadSlide(index - 1, "auto"); loadSlide(index + 1, "auto");
+    });
+    hero.addEventListener("pointermove", function(e){
+      if (!startX && !dragging){ return; }
+      var mx = e.clientX - startX, my = e.clientY - startY;
+      if (!dragging){
+        if (Math.abs(mx) < 10 || Math.abs(mx) <= Math.abs(my)){ return; }
+        dragging = true;
+        hero.classList.add("is-dragging");
+        try { hero.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      dx = mx;
+      var width = hero.clientWidth || 1;
+      var pull = dx;
+      /* Only the first slide resists (there is no photo before
+         it); pulling the last slide left reveals the loop
+         clone of the first. */
+      if (index === 0 && dx > 0){
+        pull = dx * 0.35;
+      }
+      track.style.transform =
+        "translateX(" + (-index * width + pull) + "px)";
+    });
+    function endDrag(){
+      if (!dragging){
+        startX = 0;
+        schedule(AUTO_MS);
+        return;
+      }
+      dragging = false;
+      hero.classList.remove("is-dragging");
+      var threshold = Math.min(60, (hero.clientWidth || 1) * 0.18);
+      if (dx < -threshold){ advance(true); }
+      else if (dx > threshold){ go(index - 1, undefined, true); }
+      else { go(index, undefined, true); }
+      /* A brief rest after a manual swipe, then auto-advance
+         to the next photo resumes on its own. */
+      schedule(RESUME_MS);
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 350);
+      startX = 0; dx = 0;
+    }
+    hero.addEventListener("pointerup", endDrag);
+    hero.addEventListener("pointercancel", endDrag);
+    hero.addEventListener("click", function(e){
+      if (suppressClick){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    hero.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    /* Full screen: the real thing where the platform allows it,
+       a full-viewport overlay where a phone webview refuses. */
+    function setOverlay(on){
+      hero.classList.toggle("is-overlay", on);
+      document.body.classList.toggle("hero-overlay-open", on);
+      fsBtn.setAttribute("aria-label",
+        on ? "Exit full screen" : "View slider full screen");
+    }
+    fsBtn.addEventListener("click", function(){
+      if (hero.classList.contains("is-overlay")){ setOverlay(false); return; }
+      if (document.fullscreenElement){
+        if (document.exitFullscreen){ document.exitFullscreen(); }
+        return;
+      }
+      if (hero.requestFullscreen){
+        var p = null;
+        try { p = hero.requestFullscreen(); } catch (e) {}
+        if (p && p.catch){ p.catch(function(){ setOverlay(true); }); }
+      } else {
+        setOverlay(true);
+      }
+    });
+    document.addEventListener("fullscreenchange", function(){
+      fsBtn.setAttribute("aria-label", document.fullscreenElement
+        ? "Exit full screen" : "View slider full screen");
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && hero.classList.contains("is-overlay")){
+        setOverlay(false);
+      }
+    });
+    go(0);
+    schedule();
+  })();
+  </script>
 
   <!-- Slow-network image loader. The hero above is the only eager
        picture on the page (plus the small header logo). Every
@@ -306,6 +869,11 @@
         if (!img.getAttribute("src")
             && !img.getAttribute("data-src")){ return; }
         if (img.closest && img.closest(".lightbox")){ return; }
+        /* Hero slider slides keep plain native lazy loading:
+           only the first is eager, the rest are asked for by
+           the slider itself as the visitor swipes to them —
+           this loader must not pull the whole set in early. */
+        if (img.closest && img.closest(".hero-slide")){ return; }
         ahead.observe(img);
         near.observe(img);
       };
@@ -783,16 +1351,18 @@
   .about-grid{display:grid;gap:36px}
   @media(min-width:860px){.about-grid{grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}}
   .about-media{display:grid;gap:26px;align-content:start}
-  /* Nirob's portrait — a small round profile dot with a thin gold ring,
-     below the "Behind the shutter" heading, where the old "N." monogram used to be. */
+  /* Nirob's portrait — the camera-in-hand photo in a small wide
+     rectangular frame on one side, below the "Behind the shutter"
+     heading. The whole picture shows on all four sides, never
+     cropped: the frame keeps the photo's own 3:2 shape. */
   .about-head{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:24px;flex-wrap:nowrap}
   .about-portrait-wrap{display:grid;gap:12px;justify-items:start}
   .portrait{margin:0;flex:none;line-height:0}
   .portrait img{
-    width:108px;height:108px;aspect-ratio:1/1;
-    object-fit:cover;object-position:50% 50%;flex:none;
-    border-radius:50%;border:1.5px solid var(--gold);
-    box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,164,92,.45),0 10px 24px rgba(0,0,0,.45);
+    width:min(260px,62vw);height:auto;aspect-ratio:3/2;
+    object-fit:contain;object-position:50% 50%;flex:none;
+    border-radius:12px;border:1.5px solid var(--gold);
+    box-shadow:0 14px 34px rgba(0,0,0,.45);
   }
   .about-head .portrait-line{
     margin:0;color:var(--muted);
@@ -801,7 +1371,7 @@
   .about-head .portrait-line b{color:var(--gold-soft);font-weight:700}
   @media(max-width:640px){
     .about-head{gap:20px}
-    .portrait img{width:96px;height:96px}
+    .portrait img{width:min(230px,64vw);height:auto}
   }
   .about-card{
     border:1px solid var(--line);border-radius:6px;padding:30px;
@@ -989,19 +1559,15 @@
   .lightbox-photo.is-zoomed>img{cursor:grab}
   .lightbox-photo.is-panning>img{cursor:grabbing}
 
-  /* Hero, as before: the first picture fills the whole screen with
-     the headline overlaid on it, and carries no logo. The crop is
-     nudged down just enough that cap and both faces sit above the
-     text block instead of behind it. */
+  /* Hero slider on wide screens: each tall slide shows its
+     whole frame uncropped over a blurred fill, with the
+     headline overlaid on the first slide as before. */
   @media(min-width:1025px){
-    .hero-media img{object-position:50% 41%}
-    .hero-inner{padding-bottom:56px}
     .hero h1{font-size:clamp(60px,6vw,88px);max-width:15ch;text-shadow:0 2px 26px rgba(0,0,0,.65)}
     .hero .offer,.hero .by{text-shadow:0 1px 14px rgba(0,0,0,.7)}
   }
-  /* Tablet: same full-screen photo with overlaid text */
+  /* Tablet: same uncropped full-screen slider, overlaid text */
   @media(min-width:761px) and (max-width:1024px){
-    .hero-media img{object-position:50% 38%}
     .hero h1{font-size:76px;max-width:14ch;text-shadow:0 2px 26px rgba(0,0,0,.65)}
     .hero .offer,.hero .by{text-shadow:0 1px 14px rgba(0,0,0,.7)}
   }
@@ -1012,20 +1578,22 @@
     .topbar{padding:6px 14px}
     .brand .brand-logo{height:44px}
 
-    /* hero: full-screen photo, headline overlaid on it, no logo.
-       The whole portrait frame fits the phone's height, so cap and
-       both faces sit in the upper half and the text block below
-       them; buttons stay fully above the sticky bottom bar. */
+    /* hero slider: full-screen slides, every photo whole and
+       uncropped over a blurred fill, headline overlaid on the
+       first. Faces sit in the upper half, text below them;
+       buttons and dots stay fully above the sticky bottom bar. */
     .hero{min-height:100svh}
-    .hero-media{inset:0}
-    .hero-media img{object-position:42% 50%}
-    .hero-media::after{
+    /* Same light bottom shade as desktop, a touch taller for
+       the headline block — the photo itself stays untouched. */
+    .hero::after{
       background:
-        linear-gradient(to top,rgba(12,12,13,.97) 0%,rgba(12,12,13,.8) 34%,rgba(12,12,13,.18) 58%,rgba(12,12,13,.35) 100%),
-        linear-gradient(to right,rgba(12,12,13,.4),rgba(12,12,13,0) 60%);
+        linear-gradient(to top,rgba(12,12,13,.6) 0%,rgba(12,12,13,.26) 20%,rgba(12,12,13,0) 42%);
     }
     .hero-inner{
-      padding:110px 22px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      padding:110px 22px calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .hero:fullscreen .hero-inner,.hero:-webkit-full-screen .hero-inner,.hero.is-overlay .hero-inner{
+      padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     }
     .hero .place{font-size:11px;letter-spacing:.26em;margin-bottom:8px}
     .hero h1{font-size:40px;line-height:1.02;max-width:14ch;text-shadow:0 2px 22px rgba(0,0,0,.7)}
@@ -1087,9 +1655,9 @@
     .film figcaption{padding:20px 22px 22px}
     .reel-card{border-radius:16px;min-height:210px;padding:24px}
 
-    /* about: heading above the small round photo, golden name */
+    /* about: heading above the small wide photo, golden name */
     .about-head{gap:22px}
-    .portrait img{width:112px;height:112px}
+    .portrait img{width:min(220px,64vw);height:auto}
     .about-card{border-radius:16px;padding:26px 24px}
     .about-copy p{font-size:16px}
 
@@ -1164,10 +1732,10 @@
           <p class="num">Story No. 01</p>
           <h3>Southeast 9th Convocation</h3>
           <p class="where">Southeast University · Dhaka</p>
-          <p class="desc">Years of study end in a single afternoon — gowns, caps, family photographs on the lawn. I follow the graduates and the people who carried them here, catching pride before it is posed. All 48 frames from the day are inside this album.</p>
-          <div class="tags"><span>Graduation</span><span>Family</span><span>48 Frames</span></div>
+          <p class="desc">Years of study end in a single afternoon — gowns, caps, family photographs on the lawn. I follow the graduates and the people who carried them here, catching pride before it is posed. All 35 frames from the day are inside this album.</p>
+          <div class="tags"><span>Graduation</span><span>Family</span><span>35 Frames</span></div>
           <div class="cta-row">
-            <a class="cta open-album" href="#works" data-open-album="convocation" aria-label="Open the Southeast 9th Convocation album — all 48 photos">Open the album — all 48 photos →</a>
+            <a class="cta open-album" href="#works" data-open-album="convocation" aria-label="Open the Southeast 9th Convocation album — all 35 photos">Open the album — all 35 photos →</a>
             <a class="cta" href="#book" data-service="Convocation">Book similar coverage →</a>
           </div>
         </div>
@@ -1182,10 +1750,10 @@
           <p class="num">Story No. 02</p>
           <h3>Dhaka Tiki Taka 2025</h3>
           <p class="where">Youth Football Tournament · Dhaka</p>
-          <p class="desc">A full day of youth football — first goals, pure emotion, medals and trophies — closing with a prize-giving graced by BFF President Tabith Awal and Vice President Fahad Karim. All 23 frames from the day are inside this album.</p>
-          <div class="tags"><span>Youth Football</span><span>Prize Giving</span><span>23 Frames</span></div>
+          <p class="desc">A full day of youth football — first goals, pure emotion, medals and trophies — closing with a prize-giving graced by BFF President Tabith Awal and Vice President Fahad Karim. All 21 frames from the day are inside this album.</p>
+          <div class="tags"><span>Youth Football</span><span>Prize Giving</span><span>21 Frames</span></div>
           <div class="cta-row">
-            <a class="cta open-album" href="#works" data-open-album="tournament" aria-label="Open the Dhaka Tiki Taka 2025 album — all 23 photos">Open the album — all 23 photos →</a>
+            <a class="cta open-album" href="#works" data-open-album="tournament" aria-label="Open the Dhaka Tiki Taka 2025 album — all 21 photos">Open the album — all 21 photos →</a>
             <a class="cta" href="#book" data-service="Tournament / Event">Book similar coverage →</a>
           </div>
         </div>
@@ -1212,33 +1780,33 @@
     </div>
 
     <!-- Convocation album card: the only thing on the Convocation
-         tab; opens the 48-frame album holding every convocation photo -->
+         tab; opens the 35-frame album holding every convocation photo -->
     <button class="album-card" id="open-convocation-album" type="button" aria-haspopup="true" aria-controls="convocation-album" aria-expanded="false" hidden>
       <span class="album-cover cover-zoom">
         <span class="tag">Convocation Album</span>
         <img draggable="false" src="assets/3ba6337899637f14.jpg" srcset="assets/3ba6337899637f14.jpg 480w, assets/286fac0eab90fd9d.jpg 640w, assets/ca5048ac35a50327.jpg 800w" sizes="(max-width:760px) 170px, 620px" data-full="assets/bfbb98d85bf037dd.jpg" alt="A graduate in a black and red gown holding a phone reading Graduate toward the camera, a bouquet in her other arm" width="1067" height="1600" loading="lazy" decoding="async">
       </span>
       <span class="album-body">
-        <span class="album-kicker">Convocation · 48 Frames</span>
+        <span class="album-kicker">Convocation · 35 Frames</span>
         <span class="album-title">Southeast 9th Convocation</span>
         <span class="album-desc">The full set from Southeast University's 9th Convocation — portraits, family moments, cap tosses and the celebration on stage.</span>
-        <span class="album-cta">Open the album — all 48 photos →</span>
+        <span class="album-cta">Open the album — all 35 photos →</span>
       </span>
     </button>
 
     <!-- Dhaka Tiki Taka 2025 album card: shown only on the Tournament
          tab (never in Highlights); also reachable from Story No. 02
-         in Selected Stories. Opens the 23-frame album. -->
+         in Selected Stories. Opens the 21-frame album. -->
     <button class="album-card" id="open-tournament-album" type="button" aria-haspopup="true" aria-controls="tournament-album" aria-expanded="false" hidden>
       <span class="album-cover">
         <span class="tag">Tournament Album</span>
         <img draggable="false" src="assets/51ecda12384b2564.jpg" srcset="assets/51ecda12384b2564.jpg 480w, assets/3d07046eb06e2c24.jpg 640w, assets/54efa3373e8d4087.jpg 1000w" sizes="(max-width:760px) 170px, 620px" data-full="assets/78092afa614d73ea.jpg" alt="A youth girls' football team in red jerseys posing together on the pitch at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async">
       </span>
       <span class="album-body">
-        <span class="album-kicker">Tournament · 23 Frames</span>
+        <span class="album-kicker">Tournament · 21 Frames</span>
         <span class="album-title">Dhaka Tiki Taka 2025</span>
         <span class="album-desc">The full story of the day — first goals, pure emotion, medals and trophies, closing with BFF President Tabith Awal and Vice President Fahad Karim at the prize-giving.</span>
-        <span class="album-cta">Open the album — all 23 photos →</span>
+        <span class="album-cta">Open the album — all 21 photos →</span>
       </span>
     </button>
 
@@ -1443,9 +2011,9 @@
     })();
     </script>
 
-    <!-- Southeast 9th Convocation album: all 48 frames, no duplicates
-         (Cap Toss appears once, in here; the closer-crop version of
-         the repeated Nancy frame is the one kept). Every convocation
+    <!-- Southeast 9th Convocation album: all 35 frames, no duplicates
+         (the closer-crop version of the repeated Nancy frame is the
+         one kept). Every convocation
          photo lives in here, clean with no captions or numbers.
          Logo is already burned into every file top-right; frames
          show uncropped. -->
@@ -1454,7 +2022,7 @@
         <div>
           <p class="album-kicker">Convocation Album</p>
           <h3>Southeast 9th <em>Convocation</em></h3>
-          <p class="album-sub">All 48 frames from the day — tap any photo to see it larger, then pinch, scroll or tap again to zoom.</p>
+          <p class="album-sub">All 35 frames from the day — tap any photo to see it larger, then pinch, scroll or tap again to zoom.</p>
         </div>
         <button class="album-back" id="close-convocation-album" type="button">← Back to Convocation</button>
       </div>
@@ -1467,23 +2035,8 @@
           </button>
         </figure>
         <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates in front of the Southeast University bus at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/6d05de8d4f884336.jpg" srcset="assets/6d05de8d4f884336.jpg 360w, assets/b7f7b00b1914644c.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/10ecbbaf6cdab928.jpg" alt="Two graduates in front of the Southeast University bus at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates beside the blue Southeast University 9th Convocation banner">
-            <span class="shot"><img draggable="false" src="assets/29e9b3d3255ecaef.jpg" srcset="assets/29e9b3d3255ecaef.jpg 360w, assets/e7acec7fd2e0ddf6.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/634b303de91a7acf.jpg" alt="Two graduates beside the blue Southeast University 9th Convocation banner" width="1600" height="1069" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates sharing a bouquet near the university bus at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/f1e0046b45cc3b96.jpg" srcset="assets/f1e0046b45cc3b96.jpg 360w, assets/ad058ba7698df0e5.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/9ed033240cc208fc.jpg" alt="Two graduates sharing a bouquet near the university bus at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Seven graduates in black gowns with light blue hoods tossing their caps into the air on stage in front of large Convocation 2026 letters at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/1eebb3529d7589ce.jpg" srcset="assets/1eebb3529d7589ce.jpg 360w, assets/bebcd27d6330076e.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/5933a20e096df86c.jpg" alt="Seven graduates in black gowns with light blue hoods tossing their caps into the air on stage in front of large Convocation 2026 letters at the Southeast 9th Convocation" width="2048" height="1216" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
@@ -1504,11 +2057,6 @@
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates in gold-trimmed gowns holding their caps at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/b635c0929f1de7e6.jpg" srcset="assets/b635c0929f1de7e6.jpg 360w, assets/53d6bc31e04139f1.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/26793d70193fc58e.jpg" alt="Two graduates in gold-trimmed gowns holding their caps at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: The 9th Convocation 2026 stage and Southeast University letters, with a graduate celebrating">
-            <span class="shot"><img draggable="false" src="assets/05dab512b5cd32d4.jpg" srcset="assets/05dab512b5cd32d4.jpg 360w, assets/359850e3b80d0c35.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/73de6943344746b8.jpg" alt="The 9th Convocation 2026 stage and Southeast University letters, with a graduate celebrating" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
@@ -1554,48 +2102,13 @@
           </button>
         </figure>
         <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate placing a cap on a seated graduate&#x27;s head on the lawn at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/aa98c56af341d8de.jpg" srcset="assets/aa98c56af341d8de.jpg 360w, assets/04b4710ca5c6caf1.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/86c2d74c783f8b81.jpg" alt="A graduate placing a cap on a seated graduate&#x27;s head on the lawn at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a blue hood and hijab smiling for the camera at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/1614c218c24ba2f5.jpg" srcset="assets/1614c218c24ba2f5.jpg 360w, assets/8402e1506e020b7e.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/e67f3d9906d6c7ea.jpg" alt="A graduate in a blue hood and hijab smiling for the camera at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Graduates beside the red Southeast University bus at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/358285429b307eea.jpg" srcset="assets/358285429b307eea.jpg 360w, assets/729ab58ebf7a560d.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/22e33ce806a2f212.jpg" alt="Graduates beside the red Southeast University bus at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a blue hood before the blue convocation backdrop at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/4798df94af9340d4.jpg" srcset="assets/4798df94af9340d4.jpg 360w, assets/d7a05a14f62c8509.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/4826c02f1de87399.jpg" alt="A graduate in a blue hood before the blue convocation backdrop at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate waving before the blue convocation backdrop and large letters at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/b20d453c88302ed5.jpg" srcset="assets/b20d453c88302ed5.jpg 360w, assets/6f3a4c7d17979ebe.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/abf77dd21c5459b2.jpg" alt="A graduate waving before the blue convocation backdrop and large letters at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate holding his certificate folder before the convocation backdrop at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/a01f8ee0acf7ee6f.jpg" srcset="assets/a01f8ee0acf7ee6f.jpg 360w, assets/719b64d0911a6ccb.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/eb239d3b098cdcdc.jpg" alt="A graduate holding his certificate folder before the convocation backdrop at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in gown and long dress standing by a white wall at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/6b699d8b6606bc5e.jpg" srcset="assets/6b699d8b6606bc5e.jpg 360w, assets/a50fb0273c57a865.jpg 525w" sizes="(max-width:760px) 120px, 300px" data-full="assets/d923c59e19b74d6d.jpg" alt="A graduate in gown and long dress standing by a white wall at the Southeast 9th Convocation" width="932" height="1599" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate tossing her cap before the blue convocation backdrop at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/684f09d4cd7dae63.jpg" srcset="assets/684f09d4cd7dae63.jpg 360w, assets/0788d177f89ebf10.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/61cbcd58922aa99c.jpg" alt="A graduate tossing her cap before the blue convocation backdrop at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates in gold-trimmed gowns before the Southeast University convocation banner">
-            <span class="shot"><img draggable="false" src="assets/5160c00aee63cf4f.jpg" srcset="assets/5160c00aee63cf4f.jpg 360w, assets/7969d01044508d83.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/4050b6570411f005.jpg" alt="Two graduates in gold-trimmed gowns before the Southeast University convocation banner" width="1069" height="1600" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
@@ -1629,11 +2142,6 @@
           </button>
         </figure>
         <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate tossing her cap on the lawn before the convocation boards at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/a9ed3c7e8f8ab5c4.jpg" srcset="assets/a9ed3c7e8f8ab5c4.jpg 360w, assets/b5cc84cbdb723b0e.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/2fdbbee786d9547a.jpg" alt="A graduate tossing her cap on the lawn before the convocation boards at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate holding her cap toward the camera at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/d1bb8b5b7a1ba3ca.jpg" srcset="assets/d1bb8b5b7a1ba3ca.jpg 360w, assets/af3fe2456faf8c3f.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/cb92aa1a1ff5b940.jpg" alt="A graduate holding her cap toward the camera at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
           </button>
@@ -1661,11 +2169,6 @@
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a black and red gown holding a phone reading Graduate toward the camera, a bouquet in her other arm">
             <span class="shot"><img draggable="false" src="assets/7d4f09dd9f00c1f7.jpg" srcset="assets/7d4f09dd9f00c1f7.jpg 360w, assets/e46d35cb403d0d92.jpg 600w" sizes="(max-width:760px) 120px, 300px" data-full="assets/620cff0a27026691.jpg" alt="A graduate in a black and red gown holding a phone reading Graduate toward the camera, a bouquet in her other arm" width="1067" height="1600" loading="lazy" decoding="async"></span>
-          </button>
-        </figure>
-        <figure class="frame frame-convocation">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a black and red gown and pink hijab holding her convocation cap and looking to the side, green foliage soft behind her">
-            <span class="shot"><img draggable="false" src="assets/cc0fde17e01d5477.jpg" srcset="assets/cc0fde17e01d5477.jpg 360w, assets/62df5bf6d7eae4e5.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/4b1f87e88cdb0565.jpg" alt="A graduate in a black and red gown and pink hijab holding her convocation cap and looking to the side, green foliage soft behind her" width="1200" height="1667" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
@@ -1887,7 +2390,7 @@
       </div>
     </div>
 
-    <!-- Dhaka Tiki Taka 2025 album: all 23 frames, horizontal first
+    <!-- Dhaka Tiki Taka 2025 album: all 21 frames, horizontal first
          then vertical (same masonry layout as the convocation album,
          so mixed aspect ratios leave no gaps). Opened from its album
          card on the Tournament tab, or from Story No. 02 in Selected
@@ -1897,7 +2400,7 @@
         <div>
           <p class="album-kicker">Tournament Album</p>
           <h3>Dhaka Tiki Taka <em>2025</em></h3>
-          <p class="album-sub">All 23 frames from the day — tap any photo to see it larger with its caption.</p>
+          <p class="album-sub">All 21 frames from the day — tap any photo to see it larger with its caption.</p>
         </div>
         <button class="album-back" id="close-album" type="button">← Back to Tournament</button>
       </div>
@@ -1909,12 +2412,6 @@
             <span class="shot"><img draggable="false" src="assets/d73de45f607e5cf0.jpg" srcset="assets/d73de45f607e5cf0.jpg 360w, assets/3d07046eb06e2c24.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/78092afa614d73ea.jpg" alt="A youth girls&#x27; football team in red jerseys posing together on the pitch at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async"></span>
           </button>
           <figcaption><span class="t">One Team, One Dream — Dhaka Tiki Taka 2025</span><span class="c">Dhaka Tiki Taka 2025</span></figcaption>
-        </figure>
-        <figure class="frame frame-tournament">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: The Attack">
-            <span class="shot"><img draggable="false" src="assets/0d0a18e8316ca1fa.jpg" srcset="assets/0d0a18e8316ca1fa.jpg 360w, assets/1d31f02d39745add.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/b7c5e88342d25502.jpg" alt="A young player attacking toward goal at Dhaka Tiki Taka 2025" width="1169" height="693" loading="lazy" decoding="async"></span>
-          </button>
-          <figcaption><span class="t">The Attack</span><span class="c">Dhaka Tiki Taka 2025</span></figcaption>
         </figure>
         <figure class="frame frame-tournament">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Goal!">
@@ -1993,12 +2490,6 @@
             <span class="shot"><img draggable="false" src="assets/0f84618bcfe69299.jpg" srcset="assets/0f84618bcfe69299.jpg 360w, assets/f18940ada6ad7dd6.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/c08eb3d038332439.jpg" alt="Spectators watching the match from the sidelines at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async"></span>
           </button>
           <figcaption><span class="t">From the Sidelines</span><span class="c">Dhaka Tiki Taka 2025</span></figcaption>
-        </figure>
-        <figure class="frame frame-tournament">
-          <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: The Audience">
-            <span class="shot"><img draggable="false" src="assets/7930d375fbd97c6a.jpg" srcset="assets/7930d375fbd97c6a.jpg 360w, assets/e9375afbba3e98eb.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/37aec2e94e257137.jpg" alt="The audience watching a match at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async"></span>
-          </button>
-          <figcaption><span class="t">The Audience</span><span class="c">Dhaka Tiki Taka 2025</span></figcaption>
         </figure>
         <figure class="frame frame-tournament">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Tamim Iqbal &amp; Ayesha Siddiqa watching from the sidelines — Dhaka Tiki Taka 2025">
@@ -2284,7 +2775,7 @@
       </div>
       <div class="about-portrait-wrap">
         <figure class="portrait">
-          <img draggable="false" src="assets/941c3d260a00eb07.jpg" alt="Nirob, photographer behind The Silent Shutter" width="320" height="320" loading="lazy" decoding="async">
+          <img draggable="false" src="assets/c6755bb975a187ed.jpg" alt="Nirob holding his camera, photographer behind The Silent Shutter" width="720" height="480" loading="lazy" decoding="async">
         </figure>
         <p class="portrait-line"><b>Nirob</b> · The Silent Shutter · Dhaka</p>
       </div>
@@ -2993,7 +3484,7 @@
     /* The opened album's first screenful of light thumbnails
        loads first, in album order (first four high priority);
        the rest activate as the visitor scrolls toward them
-       (the album observer below), so opening a 48-frame album
+       (the album observer below), so opening a 35-frame album
        never floods a slow connection or starves the frames
        actually on screen. */
     var openPanel = which === "convocation" ? convAlbumPanel
