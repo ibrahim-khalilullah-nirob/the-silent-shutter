@@ -3949,5 +3949,5 @@
   }
 })();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>{if(!navigator.serviceWorker.controller&&!sessionStorage.getItem('tss-sw')){sessionStorage.setItem('tss-sw','1');navigator.serviceWorker.ready.then(()=>location.reload());}});}</script></body>
 </html>
