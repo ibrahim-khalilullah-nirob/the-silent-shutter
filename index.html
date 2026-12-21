@@ -956,7 +956,7 @@
   .story-card a.cta.open-album:focus-visible::after{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
   .story-card a.cta[data-service]{position:relative;z-index:2}
   /* Story 01 cover: the group of graduates standing in red and
-     black gowns keeps its full 3:2 frame — no crop, so everyone
+     black gowns keeps its full wider frame — no crop, so everyone
      and the burned-in top-right logo stay in view. (The Graduate-
      phone photo remains the Convocation album card cover.) */
   .story-card .media.media-group{aspect-ratio:5730/3418}
@@ -1516,6 +1516,44 @@
   }
   .lightbox .stage{position:relative;padding-top:58px}
   .lightbox .cap[hidden]{display:none}
+  /* Album navigation, Drive-style: prev/next arrows at the sides
+     of the photo move through the album the photo was opened
+     from (keyboard arrows and swipe do the same). They sit in a
+     wrapper hugging the photo so they stay centred on it at any
+     aspect ratio, outside the zoom surface so a tap on an arrow
+     never toggles zoom. Same dark-gold circle as the hero
+     arrows; translucent so the picture still shows through. */
+  .lightbox-media{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+  .lightbox-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+    width:50px;height:50px;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;color:var(--cream);
+    background:rgba(10,10,11,.55);border:1px solid rgba(201,164,92,.6);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .lightbox-arrow:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(10,10,11,.78)}
+  .lightbox-arrow:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lightbox-arrow.prev{left:14px}
+  .lightbox-arrow.next{right:14px}
+  .lightbox-arrow[hidden],.lightbox-count[hidden]{display:none}
+  /* Position in the album, low on the frame clear of faces */
+  .lightbox-count{
+    position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;
+    pointer-events:none;white-space:nowrap;
+    padding:4px 12px;border-radius:999px;
+    background:rgba(10,10,11,.62);border:1px solid rgba(201,164,92,.45);
+    color:var(--gold-soft);font-size:12px;font-weight:700;
+    letter-spacing:.08em;font-variant-numeric:tabular-nums;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  @media(max-width:760px){
+    /* Thumb-sized and clearly visible over bright photos,
+       tucked to the very edge so little of the picture hides */
+    .lightbox-arrow{width:46px;height:46px;background:rgba(10,10,11,.55)}
+    .lightbox-arrow.prev{left:8px}
+    .lightbox-arrow.next{right:8px}
+  }
   /* Zoom controls: pinch / tap / scroll / buttons, drag to pan */
   .zoom-controls{
     position:absolute;top:0;left:0;z-index:3;
@@ -1557,7 +1595,7 @@
     -webkit-user-drag:none;
   }
   .lightbox-photo.is-zoomed>img{cursor:grab}
-  .lightbox-photo.is-panning>img{cursor:grabbing}
+  .lightbox-photo.is-panning>img,.lightbox-photo.is-swiping>img{cursor:grabbing}
 
   /* Hero slider on wide screens: each tall slide shows its
      whole frame uncropped over a blurred fill, with the
@@ -1616,7 +1654,7 @@
 
     /* story cards: designed, soft gold edge. Media is a short
        cinematic band on phones so a card no longer fills the whole
-       screen — the convocation group band keeps its full 3:2
+       screen — the convocation group band keeps its full wider
        frame (whole group and top-right logo); the tournament band crops
        only foreground grass, keeping the whole team and its logo
        in view. */
@@ -1780,7 +1818,7 @@
     </div>
 
     <!-- Convocation album card: the only thing on the Convocation
-         tab; opens the 35-frame album holding every convocation photo -->
+         tab; opens the 32-frame album holding every convocation photo -->
     <button class="album-card" id="open-convocation-album" type="button" aria-haspopup="true" aria-controls="convocation-album" aria-expanded="false" hidden>
       <span class="album-cover cover-zoom">
         <span class="tag">Convocation Album</span>
@@ -2035,25 +2073,23 @@
           </button>
         </figure>
         <figure class="frame frame-convocation">
-        </figure>
-        <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: An older man adjusting a graduate&#x27;s hood at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/de327780970090a6.jpg" srcset="assets/de327780970090a6.jpg 360w, assets/c9b58d3ea0c45061.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/8fc82448fc1eb53f.jpg" alt="An older man adjusting a graduate&#x27;s hood at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/de327780970090a6.jpg" srcset="assets/de327780970090a6.jpg 360w, assets/c9b58d3ea0c45061.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/8fc82448fc1eb53f.jpg" alt="An older man adjusting a graduate&#x27;s hood at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate photographed with family before the convocation backdrop at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/f8101d753d7c3cec.jpg" srcset="assets/f8101d753d7c3cec.jpg 360w, assets/f097379bcfde6630.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/92244913998fa797.jpg" alt="A graduate photographed with family before the convocation backdrop at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/f8101d753d7c3cec.jpg" srcset="assets/f8101d753d7c3cec.jpg 360w, assets/f097379bcfde6630.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/92244913998fa797.jpg" alt="A graduate photographed with family before the convocation backdrop at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A woman placing the cap on a graduate&#x27;s head at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/be83c57b854f035b.jpg" srcset="assets/be83c57b854f035b.jpg 360w, assets/f6717b9c1dc1637f.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/8737e1a635eba1a7.jpg" alt="A woman placing the cap on a graduate&#x27;s head at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/be83c57b854f035b.jpg" srcset="assets/be83c57b854f035b.jpg 360w, assets/f6717b9c1dc1637f.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/8737e1a635eba1a7.jpg" alt="A woman placing the cap on a graduate&#x27;s head at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Two graduates in gold-trimmed gowns holding their caps at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/b635c0929f1de7e6.jpg" srcset="assets/b635c0929f1de7e6.jpg 360w, assets/53d6bc31e04139f1.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/26793d70193fc58e.jpg" alt="Two graduates in gold-trimmed gowns holding their caps at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/b635c0929f1de7e6.jpg" srcset="assets/b635c0929f1de7e6.jpg 360w, assets/53d6bc31e04139f1.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/26793d70193fc58e.jpg" alt="Two graduates in gold-trimmed gowns holding their caps at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
@@ -2063,17 +2099,17 @@
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate photographed with four family members beside the university bus at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/2d0fb42732fdc1ea.jpg" srcset="assets/2d0fb42732fdc1ea.jpg 360w, assets/684ad358eb104f51.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/4ece9dbc3c0e197e.jpg" alt="A graduate photographed with four family members beside the university bus at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/2d0fb42732fdc1ea.jpg" srcset="assets/2d0fb42732fdc1ea.jpg 360w, assets/684ad358eb104f51.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/4ece9dbc3c0e197e.jpg" alt="A graduate photographed with four family members beside the university bus at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate holding her Southeast University certificate folder between two family members beside the university bus at the Southeast 9th Convocation">
-            <span class="shot"><img draggable="false" src="assets/4d153a07bc334720.jpg" srcset="assets/4d153a07bc334720.jpg 360w, assets/677ae6da12a1d5d2.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/280d6d38c5257967.jpg" alt="A graduate holding her Southeast University certificate folder between two family members beside the university bus at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/4d153a07bc334720.jpg" srcset="assets/4d153a07bc334720.jpg 360w, assets/677ae6da12a1d5d2.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/280d6d38c5257967.jpg" alt="A graduate holding her Southeast University certificate folder between two family members beside the university bus at the Southeast 9th Convocation" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a colourful saree holding her cap on the Convocation 2026 stage before the blue Southeast University backdrop">
-            <span class="shot"><img draggable="false" src="assets/2047f4e3ee2d1705.jpg" srcset="assets/2047f4e3ee2d1705.jpg 360w, assets/90cafa7a5e6e5ba0.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/d7164e998bdd2d57.jpg" alt="A graduate in a colourful saree holding her cap on the Convocation 2026 stage before the blue Southeast University backdrop" width="5730" height="3418" loading="lazy" decoding="async"></span>
+            <span class="shot"><img draggable="false" src="assets/2047f4e3ee2d1705.jpg" srcset="assets/2047f4e3ee2d1705.jpg 360w, assets/90cafa7a5e6e5ba0.jpg 640w" sizes="(max-width:760px) 120px, 300px" data-full="assets/d7164e998bdd2d57.jpg" alt="A graduate in a colourful saree holding her cap on the Convocation 2026 stage before the blue Southeast University backdrop" width="1600" height="1069" loading="lazy" decoding="async"></span>
           </button>
         </figure>
       </div>
@@ -2092,8 +2128,6 @@
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate in a black and red gown holding her cap on a garden path at the Southeast 9th Convocation">
             <span class="shot"><img draggable="false" src="assets/f01abf25899306ad.jpg" srcset="assets/f01abf25899306ad.jpg 360w, assets/888236ca840f23ad.jpg 601w" sizes="(max-width:760px) 120px, 300px" data-full="assets/0a56bce9b515511e.jpg" alt="A graduate in a black and red gown holding her cap on a garden path at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
           </button>
-        </figure>
-        <figure class="frame frame-convocation">
         </figure>
         <figure class="frame frame-convocation">
           <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: A graduate waving before the blue convocation backdrop and large letters at the Southeast 9th Convocation">
@@ -2991,8 +3025,17 @@
       <button type="button" class="zoom-reset" id="zoom-reset">Reset</button>
     </div>
     <button class="close" type="button" id="lightbox-close" aria-label="Close photo viewer">✕</button>
-    <div class="lightbox-photo">
-      <img draggable="false" alt="" decoding="async">
+    <div class="lightbox-media">
+      <div class="lightbox-photo">
+        <img draggable="false" alt="" decoding="async">
+      </div>
+      <button class="lightbox-arrow prev" type="button" id="lightbox-prev" aria-label="Previous photo" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="lightbox-arrow next" type="button" id="lightbox-next" aria-label="Next photo" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <span class="lightbox-count" id="lightbox-count" hidden></span>
     </div>
     <p class="cap"><b>Graduate</b> — Convocation · © The Silent Shutter</p>
   </div>
@@ -3473,7 +3516,7 @@
     /* The opened album's first screenful of light thumbnails
        loads first, in album order (first four high priority);
        the rest activate as the visitor scrolls toward them
-       (the album observer below), so opening a 35-frame album
+       (the album observer below), so opening a 32-frame album
        never floods a slow connection or starves the frames
        actually on screen. */
     var openPanel = which === "convocation" ? convAlbumPanel
@@ -4216,7 +4259,11 @@
      pinch on mobile, tap/click or scroll on desktop, +/− buttons,
      drag to pan while zoomed. Frames with a caption (Tournament,
      Highlights) show it; convocation album frames have none, so
-     their lightbox is just the picture. */
+     their lightbox is just the picture. Side arrows, keyboard
+     arrows and swipe (while the photo is at fit size) move to
+     the previous/next photo within the album — or the visible
+     Highlights set — the photo was opened from, wrapping around
+     at the ends; navigating resets zoom to fit. */
   var dialog = document.getElementById("lightbox");
   var lightboxPhoto = dialog.querySelector(".lightbox-photo");
   var lightboxImg = dialog.querySelector(".lightbox-photo>img");
@@ -4225,6 +4272,15 @@
   var zoomInBtn = document.getElementById("zoom-in");
   var zoomOutBtn = document.getElementById("zoom-out");
   var zoomResetBtn = document.getElementById("zoom-reset");
+  var prevPhotoBtn = document.getElementById("lightbox-prev");
+  var nextPhotoBtn = document.getElementById("lightbox-next");
+  var lightboxCount = document.getElementById("lightbox-count");
+  var lbReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* The set being browsed: the tapped photo's album in album
+     order, captured when the lightbox opens so navigation can
+     never wander into another album. */
+  var lbGroup = [];
+  var lbIndex = 0;
   var ZOOM_MIN = 1, ZOOM_MAX = 5;
   var zoomScale = 1, zoomX = 0, zoomY = 0;
 
@@ -4274,6 +4330,8 @@
     if (e.key === "+" || e.key === "="){ zoomTo(zoomScale * 1.45, null, null, true); }
     else if (e.key === "-" || e.key === "_"){ zoomTo(zoomScale / 1.45, null, null, true); }
     else if (e.key === "0"){ zoomScale = 1; zoomX = 0; zoomY = 0; applyZoom(true); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); stepPhoto(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); stepPhoto(1); }
   });
 
   /* Scroll to zoom (desktop / trackpad) */
@@ -4332,15 +4390,33 @@
         zoomY += e.clientY - lastY;
         lightboxPhoto.classList.add("is-panning");
         applyZoom(false);
+      } else if (dragged && zoomScale <= 1 && lbGroup.length > 1 && !lbReduceMotion){
+        /* At fit size a sideways pull is a swipe to the
+           neighbouring photo: the picture follows the finger
+           part-way, then either changes on release or settles
+           back. Zoomed in, the same drag pans instead. */
+        var pullX = e.clientX - downX, pullY = e.clientY - downY;
+        if (Math.abs(pullX) > 10 && Math.abs(pullX) > Math.abs(pullY)){
+          lightboxPhoto.classList.add("is-swiping");
+          lightboxImg.style.transition = "none";
+          lightboxImg.style.transform =
+            "translate(" + (pullX * 0.45) + "px,0px) scale(1)";
+        }
       }
       lastX = e.clientX; lastY = e.clientY;
     }
   });
   function endPointer(e){
     var wasTap = pointerCount === 1 && !dragged && !pinched;
+    var swipeX = e.clientX - downX, swipeY = e.clientY - downY;
+    var wasSwipe = pointerCount === 1 && dragged && !pinched
+      && zoomScale <= 1 && lbGroup.length > 1
+      && Math.abs(swipeX) >= 42
+      && Math.abs(swipeX) > Math.abs(swipeY) * 1.3;
     delete pointers[e.pointerId];
     pointerCount = pointerList().length;
     lightboxPhoto.classList.remove("is-panning");
+    lightboxPhoto.classList.remove("is-swiping");
     if (pointerCount === 1){
       var pts = pointerList();
       downX = lastX = pts[0].x; downY = lastY = pts[0].y;
@@ -4349,6 +4425,12 @@
     if (wasTap){
       if (zoomScale > 1){ zoomScale = 1; zoomX = 0; zoomY = 0; applyZoom(true); }
       else { zoomTo(2.5, e.clientX, e.clientY, true); }
+    } else if (wasSwipe){
+      /* Swipe left for the next photo, right for the previous */
+      stepPhoto(swipeX < 0 ? 1 : -1);
+    } else if (zoomScale <= 1){
+      /* A short pull that did not become a swipe settles back */
+      applyZoom(true);
     }
   }
   lightboxPhoto.addEventListener("pointerup", endPointer);
@@ -4356,50 +4438,119 @@
     delete pointers[e.pointerId];
     pointerCount = pointerList().length;
     lightboxPhoto.classList.remove("is-panning");
+    lightboxPhoto.classList.remove("is-swiping");
+    if (zoomScale <= 1){ applyZoom(true); }
   });
   lightboxImg.addEventListener("dragstart", function(e){ e.preventDefault(); });
 
+  /* Which photos the arrows move through: every frame of the
+     album the tapped photo belongs to, in album order. A
+     Highlights photo browses the Highlights set currently on
+     show, so navigation always stays where the visitor is. */
+  function collectGroup(btn){
+    var panel = btn.closest(".album-panel");
+    if (panel){
+      return Array.prototype.slice.call(
+        panel.querySelectorAll("[data-lightbox]"));
+    }
+    var gallery = btn.closest("#gallery");
+    if (gallery){
+      return Array.prototype.slice.call(
+        gallery.querySelectorAll("[data-lightbox]")).filter(function(other){
+          var frame = other.closest(".frame");
+          return frame && !frame.hidden && !other.closest(".album-panel");
+        });
+    }
+    return [btn];
+  }
+  /* Once the photo on show has fully arrived, quietly ready its
+     neighbours at low priority so arrow/swipe changes are sharp
+     straight away — never ahead of the photo being looked at,
+     so a slow connection still serves the current picture
+     first. */
+  function preloadNeighbours(){
+    if (lbGroup.length < 2){ return; }
+    [-1, 1].forEach(function(dir){
+      var btn = lbGroup[(lbIndex + dir + lbGroup.length) % lbGroup.length];
+      var img = btn && btn.querySelector("img");
+      var full = img && img.getAttribute("data-full");
+      if (!full || img.dataset.lbFullReady){ return; }
+      img.dataset.lbFullReady = "1";
+      var pre = new Image();
+      try { pre.fetchPriority = "low"; } catch (e) {}
+      pre.src = full;
+    });
+  }
+  function showPhoto(index){
+    if (!lbGroup.length){ return; }
+    lbIndex = ((index % lbGroup.length) + lbGroup.length) % lbGroup.length;
+    var btn = lbGroup[lbIndex];
+    var img = btn.querySelector("img");
+    var frame = btn.closest(".frame");
+    var title = frame ? frame.querySelector("figcaption .t") : null;
+    var cat = frame ? frame.querySelector("figcaption .c") : null;
+    if (img){
+      /* Show the already-loaded thumbnail instantly, then swap in
+         the full-size original when it arrives — sharp zoom
+         without a blank wait on slow connections. */
+      lightboxImg.classList.remove("is-loading", "is-failed");
+      lightboxImg.src = img.currentSrc
+        || img.getAttribute("src")
+        || img.getAttribute("data-full");
+      lightboxImg.alt = img.alt;
+      var full = img.getAttribute("data-full");
+      lightboxImg.dataset.full = full || "";
+      var shownIndex = lbIndex;
+      if (full && full !== lightboxImg.getAttribute("src")){
+        var pre = new Image();
+        try { pre.fetchPriority = "high"; } catch (e) {}
+        pre.onload = function(){
+          img.dataset.lbFullReady = "1";
+          if (lightboxImg.dataset.full === full){
+            lightboxImg.src = full;
+            if (lbIndex === shownIndex){ preloadNeighbours(); }
+          }
+        };
+        pre.src = full;
+      } else {
+        preloadNeighbours();
+      }
+    }
+    if (title){
+      lightboxCap.hidden = false;
+      lightboxCap.innerHTML = "";
+      var b = document.createElement("b");
+      b.textContent = title.textContent;
+      lightboxCap.appendChild(b);
+      lightboxCap.appendChild(document.createTextNode(
+        " — " + (cat ? cat.textContent + " · " : "") + "© The Silent Shutter"
+      ));
+    } else {
+      /* No caption on this frame — lightbox shows just the picture */
+      lightboxCap.hidden = true;
+      lightboxCap.innerHTML = "";
+    }
+    var browsable = lbGroup.length > 1;
+    prevPhotoBtn.hidden = !browsable;
+    nextPhotoBtn.hidden = !browsable;
+    lightboxCount.hidden = !browsable;
+    if (browsable){
+      lightboxCount.textContent = (lbIndex + 1) + " / " + lbGroup.length;
+    }
+    resetZoom();
+  }
+  function stepPhoto(dir){
+    if (lbGroup.length < 2){ return; }
+    showPhoto(lbIndex + dir);
+    applyZoom(false);
+  }
+  prevPhotoBtn.addEventListener("click", function(){ stepPhoto(-1); });
+  nextPhotoBtn.addEventListener("click", function(){ stepPhoto(1); });
+
   document.querySelectorAll("[data-lightbox]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var img = btn.querySelector("img");
-      var frame = btn.closest(".frame");
-      var title = frame ? frame.querySelector("figcaption .t") : null;
-      var cat = frame ? frame.querySelector("figcaption .c") : null;
-      if (img){
-        /* Show the already-loaded thumbnail instantly, then swap in
-           the full-size original when it arrives — sharp zoom
-           without a blank wait on slow connections. */
-        lightboxImg.classList.remove("is-loading", "is-failed");
-        lightboxImg.src = img.currentSrc
-          || img.getAttribute("src")
-          || img.getAttribute("data-full");
-        lightboxImg.alt = img.alt;
-        var full = img.getAttribute("data-full");
-        lightboxImg.dataset.full = full || "";
-        if (full && full !== lightboxImg.getAttribute("src")){
-          var pre = new Image();
-          try { pre.fetchPriority = "high"; } catch (e) {}
-          pre.onload = function(){
-            if (lightboxImg.dataset.full === full){ lightboxImg.src = full; }
-          };
-          pre.src = full;
-        }
-      }
-      if (title){
-        lightboxCap.hidden = false;
-        lightboxCap.innerHTML = "";
-        var b = document.createElement("b");
-        b.textContent = title.textContent;
-        lightboxCap.appendChild(b);
-        lightboxCap.appendChild(document.createTextNode(
-          " — " + (cat ? cat.textContent + " · " : "") + "© The Silent Shutter"
-        ));
-      } else {
-        /* No caption on this frame — lightbox shows just the picture */
-        lightboxCap.hidden = true;
-        lightboxCap.innerHTML = "";
-      }
-      resetZoom();
+      lbGroup = collectGroup(btn);
+      showPhoto(lbGroup.indexOf(btn));
       if (typeof dialog.showModal === "function" && !dialog.open){ dialog.showModal(); }
       /* Box size settles once the dialog is open */
       applyZoom(false);
