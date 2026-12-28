@@ -6,19 +6,18 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="The Silent Shutter by Nirob — convocation, tournament and portrait photography and cinematic reels in Dhaka, Bangladesh. Silent moments, honest stories.">
 <link rel="icon" type="image/png" href="assets/1d79038b7db5189a.png">
-<link rel="preload" as="image" fetchpriority="high" href="assets/43a02e27744311d1.jpg">
+<link rel="preload" as="image" fetchpriority="high" href="assets/99915abd41925be2.jpg" imagesrcset="assets/74b71dd1719e89e2.jpg 720w, assets/99915abd41925be2.jpg 1080w" imagesizes="(max-width: 820px) 90vw, 100vw">
 <title>The Silent Shutter — Nirob · Dhaka Photographer &amp; Cinematic Reels</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0e0e10; --bg2:#141416; --panel:#19191c; --line:#2b2a26;
     --cream:#f3ead8; --muted:#b8b0a0; --faint:#8a8474;
     --gold:#c9a45c; --gold-soft:#e3c98f; --gold-dim:#7d683c;
     --serif:"Cormorant Garamond",Georgia,serif;
-    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --sans:"Jost",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -351,421 +350,329 @@
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="The Silent Shutter — home">
-    <img draggable="false" class="brand-logo" src="assets/4c368bd59bb1601e.png" alt="" width="220" height="232" decoding="async">
-    <span class="name">The Silent Shutter</span>
+    <span class="name">TSS<span>.</span>NIROB</span>
   </a>
   <nav class="topnav" aria-label="Portfolio">
-    <a href="#stories" data-nav="stories">Stories</a>
-    <a href="#works" data-nav="work">Work</a>
+    <a href="#works" data-nav="work" data-open-albums>Work</a>
     <a href="#services" data-nav="services">Services</a>
-    <a href="#about" data-nav="about">About</a>
-    <a class="book" href="#book" data-nav="book">Book</a>
+    <a href="#book" data-nav="book">Contact</a>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- HERO SLIDER — full-screen portrait slides. It advances on
-       its own every few seconds (pausing while touched, dragged,
-       hovered, keyboard-focused or scrolled away), and swipe,
-       arrows, dots and keys move it by hand. Only the first
-       slide is eager; the rest carry a real src with native lazy
-       loading, so a slow phone connection spends itself on the
-       slide being looked at and the one coming next. The
-       headline lives on the first slide; later slides carry a
-       small caption only. -->
-  <div class="hero is-first" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="Featured photographs" tabindex="0">
+  <!-- HERO — exactly the demo start, now a slider: six saree
+       portraits (Golden Hour) full-screen behind the name in
+       huge serif, quiet gold labels, thin arrows and a serif
+       counter low on the frame. The first photo loads first
+       at high priority; right after first paint the other
+       five light web versions preload in parallel, so every
+       slide is ready before the slider reaches it. No logo. -->
+  <header class="hero-premium" id="hero-slider"
+          aria-roledescription="carousel"
+          aria-label="Saree portraits by The Silent Shutter">
     <div class="hero-track">
-      <figure class="hero-slide" style="--pos:55% 43%;--fill:url(assets/43a02e27744311d1.jpg)" data-cat="Convocation" data-cap="The day it all became real." role="group" aria-roledescription="slide" aria-label="1 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/43a02e27744311d1.jpg" alt="A graduate in a black and red gown holding her convocation cap toward the camera, smiling" width="1080" height="1617" loading="eager" fetchpriority="high" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:50% 27%;--fill:url(assets/1b4f8a5e5d3a1823.jpg)" data-cat="Convocation" data-cap="One last adjustment, before the moment." role="group" aria-roledescription="slide" aria-label="2 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/1b4f8a5e5d3a1823.jpg" alt="A woman gently adjusting a graduate's convocation cap as she holds her degree" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:55% 20%;--fill:url(assets/164d17cd32d92235.jpg)" data-cat="Convocation" data-cap="Flowers, a degree, and that quiet smile." role="group" aria-roledescription="slide" aria-label="3 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/164d17cd32d92235.jpg" alt="A graduate in a black and red gown holding a bouquet and her degree, smiling at the camera" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:60% 14%;--fill:url(assets/ed7267fe4f7755e4.jpg)" data-cat="Convocation" data-cap="Held like it matters — because it does." role="group" aria-roledescription="slide" aria-label="4 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/ed7267fe4f7755e4.jpg" alt="A man in a light suit holding his convocation award, smiling at the camera" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:38% 40%;--fill:url(assets/51078118305258b9.jpg)" data-cat="Portrait" data-cap="Dhaka, in soft light." role="group" aria-roledescription="slide" aria-label="5 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/51078118305258b9.jpg" alt="Tanzila in a black and yellow saree standing on a quiet Dhaka pavement, looking to the side" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:50% 33%;--fill:url(assets/fea37b7f34861d54.jpg)" data-cat="Portrait" data-cap="A quiet look, nothing forced." role="group" aria-roledescription="slide" aria-label="6 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/fea37b7f34861d54.jpg" alt="Tanzila in a black and yellow saree leaning in with a calm, direct look" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:68% 33%;--fill:url(assets/0d03493fb59d3788.jpg)" data-cat="Portrait" data-cap="Turning back, just once." role="group" aria-roledescription="slide" aria-label="7 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/0d03493fb59d3788.jpg" alt="Tanzila in a black and yellow saree turning back over her shoulder on a pavement" width="1080" height="1439" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:50% 40%;--fill:url(assets/a1f0b6ca7135a545.jpg)" data-cat="Convocation" data-cap="The degree in her hands, the day in her eyes." role="group" aria-roledescription="slide" aria-label="8 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/a1f0b6ca7135a545.jpg" alt="A graduate holding her Southeast University degree and a bouquet, smiling" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:78% 59%;--fill:url(assets/705284fe49921db5.jpg)" data-cat="Convocation" data-cap="Cap high. Heart higher." role="group" aria-roledescription="slide" aria-label="9 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/705284fe49921db5.jpg" alt="A graduate raising her convocation cap high in front of the blue convocation backdrop" width="1080" height="1617" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:38% 46%;--fill:url(assets/d21b7c6bde4c3fcf.jpg)" data-cat="Convocation" data-cap="One word says it all." role="group" aria-roledescription="slide" aria-label="10 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/d21b7c6bde4c3fcf.jpg" alt="A graduate holding a phone reading Graduate toward the camera, a bouquet in her other arm" width="1067" height="1600" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:50% 27%;--fill:url(assets/11e12e0c4b134a05.jpg)" data-cat="Tournament" data-cap="Friends make the best trophies." role="group" aria-roledescription="slide" aria-label="11 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/11e12e0c4b134a05.jpg" alt="Two friends laughing at the tournament, one riding on the other's shoulders" width="1080" height="1620" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-      <figure class="hero-slide" style="--pos:55% 54%;--fill:url(assets/04f2051b319b0c50.jpg)" data-cat="Tournament" data-cap="The moment before the move." role="group" aria-roledescription="slide" aria-label="12 of 12">
-        <img draggable="false" style="aspect-ratio:auto" src="assets/04f2051b319b0c50.jpg" alt="A footballer dribbling the ball up the field during the tournament" width="949" height="1186" loading="lazy" fetchpriority="low" decoding="async">
-      </figure>
-    </div>
-    <div class="hero-inner">
-      <p class="place">Dhaka · Bangladesh</p>
-      <h1>Silent moments, <em>honest stories.</em></h1>
-      <p class="offer"><strong>Convocation, tournament &amp; portrait photography</strong> and <strong>cinematic reels</strong> in Dhaka — shot quietly, so the real moment survives.</p>
-      <p class="by">By <strong>Nirob</strong>, the photographer behind <strong>The Silent Shutter</strong>. Faces bright and clear, colours true, nothing staged into stiffness.</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#stories">See Stories</a>
-        <a class="btn btn-ghost" href="#book">Check My Date</a>
+      <div class="hero-slide" data-i="0">
+        <img class="hero-img" draggable="false" src="assets/99915abd41925be2.jpg"
+             srcset="assets/74b71dd1719e89e2.jpg 720w, assets/99915abd41925be2.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1438" loading="eager" fetchpriority="high" decoding="async"
+             style="object-position:50% 28%"
+             alt="Portrait in a black and gold saree, photographed by The Silent Shutter">
+      </div>
+      <div class="hero-slide" data-i="1">
+        <img draggable="false" data-src="assets/e586c18ebd6980dd.jpg"
+             data-srcset="assets/c45f0c795530385c.jpg 720w, assets/e586c18ebd6980dd.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1427" decoding="async"
+             style="object-position:52% 24%"
+             alt="Tanzila standing on a pavement in a black and gold saree, one hand in her hair">
+      </div>
+      <div class="hero-slide" data-i="2">
+        <img draggable="false" data-src="assets/f317896e4893267e.jpg"
+             data-srcset="assets/40a290e5d0cb10ee.jpg 720w, assets/f317896e4893267e.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1540" decoding="async"
+             style="object-position:46% 30%"
+             alt="Tanzila seated close to the camera, head tilted, in a black saree with blue and gold patterns">
+      </div>
+      <div class="hero-slide" data-i="3">
+        <img draggable="false" data-src="assets/132cfa5431e5d413.jpg"
+             data-srcset="assets/54f477724c336657.jpg 720w, assets/132cfa5431e5d413.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1438" decoding="async"
+             style="object-position:50% 42%"
+             alt="Tanzila looking at the camera through a blurred tree branch">
+      </div>
+      <div class="hero-slide" data-i="4">
+        <img draggable="false" data-src="assets/7f11a4bb75044232.jpg"
+             data-srcset="assets/d9f2974a044a9b79.jpg 720w, assets/7f11a4bb75044232.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1438" decoding="async"
+             style="object-position:60% 30%"
+             alt="Tanzila turning on the pavement, her black and gold saree flowing">
+      </div>
+      <div class="hero-slide" data-i="5">
+        <img draggable="false" data-src="assets/930d8814ff39cbcd.jpg"
+             data-srcset="assets/ee6196cabecb2622.jpg 720w, assets/930d8814ff39cbcd.jpg 1080w"
+             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1439" decoding="async"
+             style="object-position:44% 36%"
+             alt="Tanzila holding her saree drape out beside an iron fence">
       </div>
     </div>
-    <div class="hero-caption" aria-live="polite">
-      <p class="cap-cat"></p>
-      <p class="cap-text"></p>
+    <div class="hero-content">
+      <p class="hero-label">Photography &nbsp;·&nbsp; Cinematic Reels</p>
+      <h1><span class="thin">THE</span>SILENT<br>SHUTTER</h1>
+      <p class="tagline">Silent moments, honest stories.</p>
+      <p class="place">Dhaka, Bangladesh</p>
     </div>
-    <button class="hero-arrow prev" type="button" aria-label="Previous photo" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button class="hero-arrow next" type="button" aria-label="Next photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-    <div class="hero-controls">
-      <div class="hero-dots" role="tablist" aria-label="Choose a photo"></div>
-      <button class="hero-fs" type="button" aria-label="View slider full screen">
-        <svg class="icon-expand" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-        <svg class="icon-compress" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
+    <div class="hs-controls">
+      <button class="hs-arrow hs-prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M63 6H2M2 6l7.5-4.5M2 6l7.5 4.5"/>
+        </svg>
+      </button>
+      <p class="hs-count" aria-hidden="true"><span class="hs-cur">1</span><span class="hs-slash">/</span>6</p>
+      <button class="hs-arrow hs-next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 6h61M62 6l-7.5-4.5M62 6l-7.5 4.5"/>
+        </svg>
       </button>
     </div>
-  </div>
+  </header>
   <script>
   (function(){
+    /* Hero slider: six saree portraits behind the premium text.
+       Auto-advances every ~4s, swipe/drag either way, holding
+       pauses it, thin arrows + serif counter low on the frame.
+       The first photo is eager at high priority; the rest
+       carry data-src and preload in parallel right after
+       first paint (slide 2 high, the rest auto — never low,
+       never one-by-one), so no slide arrives late. Auto
+       never slides onto a photo that has not loaded yet. */
     var hero = document.getElementById("hero-slider");
     if (!hero){ return; }
     var track = hero.querySelector(".hero-track");
-    var slides = Array.prototype.slice.call(hero.querySelectorAll(".hero-slide"));
-    var dotsWrap = hero.querySelector(".hero-dots");
-    var capWrap = hero.querySelector(".hero-caption");
-    var capCat = hero.querySelector(".cap-cat");
-    var capText = hero.querySelector(".cap-text");
-    var prevBtn = hero.querySelector(".hero-arrow.prev");
-    var nextBtn = hero.querySelector(".hero-arrow.next");
-    var fsBtn = hero.querySelector(".hero-fs");
-    var index = 0;
-    var pos = 0;
-    /* A clone of the first slide sits after the last one, so
-       advancing past the end slides smoothly into the first
-       photo again instead of rewinding through every slide;
-       the script then snaps back to the real first slide,
-       invisibly, once that move has finished. It reuses the
-       first photo's own file, so it costs no extra download,
-       and it is hidden from assistive technology. */
-    var clone = slides[0].cloneNode(true);
-    clone.classList.add("is-first-clone");
-    clone.classList.add("is-fill");
-    clone.removeAttribute("role");
-    clone.removeAttribute("aria-roledescription");
-    clone.removeAttribute("aria-label");
-    clone.setAttribute("aria-hidden", "true");
-    var cloneImg = clone.querySelector("img");
-    cloneImg.alt = "";
-    cloneImg.loading = "eager";
-    cloneImg.setAttribute("fetchpriority", "low");
-    track.appendChild(clone);
-    var dots = slides.map(function(slide, i){
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "hero-dot";
-      dot.setAttribute("aria-label", "Photo " + (i + 1) + " of " + slides.length);
-      dot.addEventListener("click", function(){
-        go(i, undefined, true);
-        schedule(RESUME_MS);
-      });
-      dotsWrap.appendChild(dot);
-      return dot;
-    });
-    /* A slide's picture is asked for when the visitor heads to
-       it (and its neighbour once they are browsing) — never the
-       whole set up front on a slow connection. */
-    function loadSlide(i, pri){
-      if (i < 0 || i >= slides.length){ return; }
-      var img = slides[i].querySelector("img");
-      if (!img || (img.complete && img.naturalWidth > 0)){ return; }
-      try { img.fetchPriority = pri; } catch (e) {}
-      img.setAttribute("fetchpriority", pri);
-      img.loading = "eager";
-    }
-    /* The blurred fill behind a slide reuses that slide's own
-       file, but a CSS background would still be fetched the
-       moment it applies — so it is only switched on for a slide
-       the visitor is looking at or heading to, never for the
-       whole set up front. */
-    function markFill(i){
-      if (i < 0 || i >= slides.length){ return; }
-      slides[i].classList.add("is-fill");
-    }
-    function go(i, physical, manual){
-      /* If the loop clone is on screen and the visitor moves
-         by hand, settle onto the real first slide first. */
-      if (pos !== index && typeof physical !== "number"){ snap(); }
-      index = Math.max(0, Math.min(slides.length - 1, i));
-      pos = typeof physical === "number" ? physical : index;
-      track.style.transform = "translateX(" + (-pos * 100) + "%)";
-      hero.classList.toggle("is-first", index === 0);
-      slides.forEach(function(slide, j){
-        if (j === index){ slide.removeAttribute("aria-hidden"); }
-        else { slide.setAttribute("aria-hidden", "true"); }
-      });
-      dots.forEach(function(dot, j){
-        dot.classList.toggle("is-active", j === index);
-        if (j === index){ dot.setAttribute("aria-current", "true"); }
-        else { dot.removeAttribute("aria-current"); }
-      });
-      prevBtn.hidden = index === 0;
-      /* Captions are announced only for moves the visitor made
-         themselves, never for the auto-advance. */
-      capWrap.setAttribute("aria-live", manual ? "polite" : "off");
-      capCat.textContent = slides[index].getAttribute("data-cat") || "";
-      capText.textContent = slides[index].getAttribute("data-cap") || "";
-      markFill(index);
-      loadSlide(index, "high");
-      /* Ready the next photo — the one auto-advance or a swipe
-         will bring in — a beat later, so on a slow connection
-         it never competes with the photo being looked at. */
-      var nxt = (index + 1) % slides.length;
-      setTimeout(function(){
-        markFill(nxt);
-        loadSlide(nxt, "auto");
-      }, index === 0 ? 900 : 300);
-    }
-    /* Auto-advance: every 4 seconds the slider moves to the
-       next photo on its own, looping from the last back to
-       the first. It pauses while a finger or mouse holds or
-       drags a slide, while the mouse hovers over it, while it
-       is keyboard-focused, while it is scrolled off screen or
-       the tab is hidden, and for visitors who prefer reduced
-       motion. After any manual move it rests a little longer,
-       then resumes. It never slides to a photo that has not
-       arrived yet — on a slow connection the current photo
-       simply stays in front a little longer. */
-    var AUTO_MS = 4000, RESUME_MS = 6000;
-    var autoTimer = null, snapTimer = null;
-    var inView = true, hovering = false, focusPaused = false;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function schedule(delay){
-      clearTimeout(autoTimer);
-      if (reduceMotion.matches || slides.length < 2){ return; }
-      autoTimer = setTimeout(tick,
-        typeof delay === "number" ? delay : AUTO_MS);
-    }
-    function stopAuto(){
-      clearTimeout(autoTimer);
-      autoTimer = null;
-    }
-    function snap(){
-      clearTimeout(snapTimer);
-      snapTimer = null;
-      if (pos === index){ return; }
-      track.style.transition = "none";
-      pos = index;
-      track.style.transform = "translateX(" + (-pos * 100) + "%)";
-      void track.offsetWidth;
-      track.style.transition = "";
-    }
-    function advance(manual){
-      if (index < slides.length - 1){
-        go(index + 1, undefined, manual);
-      } else {
-        go(0, slides.length, manual);
-        clearTimeout(snapTimer);
-        snapTimer = setTimeout(snap, 720);
+    var slides = Array.prototype.slice.call(
+      track.querySelectorAll(".hero-slide"));
+    var N = slides.length;
+    if (N < 2){ return; }
+    var curEl = hero.querySelector(".hs-cur");
+    var reduced = window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* Seamless loop: a clone of the last slide before the first
+       and of the first after the last; landing on a clone snaps
+       back to the real slide without animation. */
+    function clone(slide){
+      var c = slide.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      var img = c.querySelector("img");
+      if (img){
+        img.removeAttribute("class");
+        img.alt = "";
+        /* The clone shares its real slide's file: if that one
+           is already fetched, point at it; otherwise leave the
+           data-src for activate() to fill both together. */
+        var real = slide.querySelector("img");
+        if (real && real.getAttribute("src")){
+          img.setAttribute("src", real.getAttribute("src"));
+          if (real.getAttribute("srcset")){
+            img.setAttribute("srcset", real.getAttribute("srcset"));
+          }
+          img.removeAttribute("data-src");
+          img.removeAttribute("data-srcset");
+          img.loading = "lazy";
+          img.removeAttribute("fetchpriority");
+        }
       }
+      return c;
+    }
+    track.insertBefore(clone(slides[N - 1]), slides[0]);
+    track.appendChild(clone(slides[0]));
+
+    var pos = 1;               /* track position, clones included */
+    var timer = null;
+    var holding = false;       /* finger / mouse held down */
+    var onScreen = true;
+    var drag = null;
+
+    function index(){ return ((pos - 1) % N + N) % N; }
+    function paint(animate){
+      track.style.transition = animate ? "" : "none";
+      track.style.transform =
+        "translateX(" + (-pos * 100) + "%)";
+      if (!animate){
+        /* Flush styles so the next move animates again. */
+        void track.offsetWidth;
+        track.style.transition = "";
+      }
+      if (curEl){ curEl.textContent = index() + 1; }
+    }
+    function normalize(){
+      if (pos === 0){ pos = N; paint(false); }
+      else if (pos === N + 1){ pos = 1; paint(false); }
+    }
+    track.addEventListener("transitionend", function(e){
+      if (e.propertyName === "transform"){ normalize(); }
+    });
+
+    /* Fetching: activate(i) asks for slide i (and its clone).
+       All five remaining slides are asked for in parallel
+       right after first paint — the light phone files are
+       only ~30-80KB each, so they land together instead of
+       trailing in one by one behind the auto-advance. */
+    function slideImgs(i){
+      return track.querySelectorAll(
+        '.hero-slide[data-i="' + i + '"] img');
+    }
+    function isLoaded(i){
+      var img = slides[i].querySelector("img");
+      return !!(img && img.complete && img.naturalWidth > 0);
+    }
+    function activate(i, pri){
+      slideImgs(i).forEach(function(img){
+        if (img.getAttribute("src")){ return; }
+        var ss = img.getAttribute("data-srcset");
+        var src = img.getAttribute("data-src");
+        if (!src && !ss){ return; }
+        img.loading = "eager";
+        try { img.fetchPriority = pri || "auto"; } catch (e) {}
+        if (ss){ img.setAttribute("srcset", ss); }
+        if (src){ img.setAttribute("src", src); }
+        img.removeAttribute("data-src");
+        img.removeAttribute("data-srcset");
+      });
+    }
+    /* Preload slides 2-6 in parallel right after first paint:
+       double rAF lands just past the opening frame, so slide 1
+       (high priority) keeps its head start and the rest still
+       start together — slide 2 high since auto reaches it
+       first, slides 3-6 auto. The timeout covers a hidden tab,
+       where rAF is paused. */
+    var preloadStarted = false;
+    function preloadRest(){
+      if (preloadStarted){ return; }
+      preloadStarted = true;
+      activate(1, "high");
+      for (var i = 2; i < N; i++){ activate(i, "auto"); }
+    }
+    if (window.requestAnimationFrame){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(preloadRest);
+      });
+    }
+    setTimeout(preloadRest, 2500);
+
+    function go(dir){
+      normalize();
+      pos += dir;
+      activate(index(), "high");
+      activate((index() + 1) % N, "auto");
+      paint(true);
+      /* If transitionend is dropped (tab hidden mid-slide),
+         still settle back onto a real slide. */
+      setTimeout(normalize, 800);
+      restart();
+    }
+
+    /* Auto-advance: ~4s a photo, only while the hero is on
+       screen, untouched, and the next photo has arrived. */
+    function canAuto(){
+      return !reduced && !holding && !drag
+        && onScreen && !document.hidden;
     }
     function tick(){
-      if (document.hidden || !inView || hovering || focusPaused || dragging
-          || document.body.classList.contains("in-screen-view")
-          || document.body.classList.contains("video-overlay-open")
-          || document.querySelector("dialog[open]")){
-        schedule(1500);
+      timer = null;
+      if (!canAuto()){ return; }
+      var next = (index() + 1) % N;
+      if (!isLoaded(next)){
+        activate(next, "high");
+        timer = setTimeout(tick, 600);
         return;
       }
-      var nxt = (index + 1) % slides.length;
-      markFill(nxt);
-      loadSlide(nxt, "high");
-      var curImg = slides[index].querySelector("img");
-      var nxtImg = slides[nxt].querySelector("img");
-      if ((curImg && !curImg.complete) || (nxtImg && !nxtImg.complete)){
-        schedule(700);
-        return;
-      }
-      advance(false);
-      schedule();
+      go(1);
+    }
+    function restart(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      if (canAuto()){ timer = setTimeout(tick, 4000); }
     }
     if ("IntersectionObserver" in window){
       new IntersectionObserver(function(entries){
-        inView = entries[0].isIntersecting;
-        if (inView){ schedule(); } else { stopAuto(); }
+        onScreen = entries[0].isIntersecting;
+        restart();
       }, { threshold: 0.35 }).observe(hero);
     }
-    document.addEventListener("visibilitychange", function(){
-      if (document.hidden){ stopAuto(); } else { schedule(); }
-    });
-    if (reduceMotion.addEventListener){
-      reduceMotion.addEventListener("change", function(){
-        if (reduceMotion.matches){ stopAuto(); } else { schedule(); }
-      });
-    }
-    hero.addEventListener("pointerenter", function(e){
-      if (e.pointerType !== "mouse"){ return; }
-      hovering = true;
-      stopAuto();
-    });
-    hero.addEventListener("pointerleave", function(e){
-      if (e.pointerType !== "mouse"){ return; }
-      hovering = false;
-      schedule();
-    });
-    hero.addEventListener("focusin", function(e){
-      var keyboard = false;
-      try { keyboard = e.target.matches(":focus-visible"); } catch (err) {}
-      if (keyboard){
-        focusPaused = true;
-        stopAuto();
-      }
-    });
-    hero.addEventListener("focusout", function(e){
-      if (!hero.contains(e.relatedTarget)){
-        focusPaused = false;
-        schedule();
-      }
-    });
-    prevBtn.addEventListener("click", function(){
-      go(index - 1, undefined, true);
-      schedule(RESUME_MS);
-    });
-    nextBtn.addEventListener("click", function(){
-      advance(true);
-      schedule(RESUME_MS);
-    });
+    document.addEventListener("visibilitychange", restart);
+    hero.querySelector(".hs-prev")
+      .addEventListener("click", function(){ go(-1); });
+    hero.querySelector(".hs-next")
+      .addEventListener("click", function(){ go(1); });
     hero.addEventListener("keydown", function(e){
-      if (e.key === "ArrowLeft"){
-        e.preventDefault();
-        go(index - 1, undefined, true);
-      } else if (e.key === "ArrowRight"){
-        e.preventDefault();
-        advance(true);
-      } else if (e.key === "Home"){
-        e.preventDefault();
-        go(0, undefined, true);
-      } else if (e.key === "End"){
-        e.preventDefault();
-        go(slides.length - 1, undefined, true);
-      } else {
-        return;
-      }
-      schedule(RESUME_MS);
+      if (e.key === "ArrowLeft"){ go(-1); }
+      else if (e.key === "ArrowRight"){ go(1); }
     });
-    /* Swipe / mouse drag. Vertical movement still scrolls the
-       page (touch-action: pan-y); a mostly-horizontal pull
-       takes over the track and snaps to the nearest slide. */
-    var startX = 0, startY = 0, dx = 0, dragging = false, suppressClick = false;
+
+    /* Swipe / drag: the track follows the finger sideways;
+       vertical movement stays a page scroll (touch-action:
+       pan-y). A hold pauses auto until the finger lifts. */
     hero.addEventListener("pointerdown", function(e){
-      if (e.target.closest && e.target.closest("button, a")){ return; }
-      /* Holding a slide to look at it pauses auto-advance;
-         it resumes a few seconds after release. */
-      snap();
-      stopAuto();
-      startX = e.clientX; startY = e.clientY; dx = 0; dragging = false;
-      /* A touch on the slider means a swipe may be coming:
-         ready the neighbours (photo + blurred fill) so the
-         slide being pulled in is already whole. */
-      markFill(index - 1); markFill(index + 1);
-      loadSlide(index - 1, "auto"); loadSlide(index + 1, "auto");
+      if (e.target.closest
+          && e.target.closest("button, a")){ return; }
+      holding = true;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY,
+               dx: 0, moved: false, t: Date.now() };
+      restart();
     });
     hero.addEventListener("pointermove", function(e){
-      if (!startX && !dragging){ return; }
-      var mx = e.clientX - startX, my = e.clientY - startY;
-      if (!dragging){
-        if (Math.abs(mx) < 10 || Math.abs(mx) <= Math.abs(my)){ return; }
-        dragging = true;
+      if (!drag || e.pointerId !== drag.id){ return; }
+      var dx = e.clientX - drag.x;
+      var dy = e.clientY - drag.y;
+      if (!drag.moved){
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){
+          drag = null;           /* it is a scroll, not a swipe */
+          return;
+        }
+        if (Math.abs(dx) < 8){ return; }
+        drag.moved = true;
+        normalize();
         hero.classList.add("is-dragging");
         try { hero.setPointerCapture(e.pointerId); } catch (err) {}
+        /* Neighbours ready before they slide in. */
+        activate((index() + 1) % N, "high");
+        activate((index() + N - 1) % N, "high");
       }
-      dx = mx;
-      var width = hero.clientWidth || 1;
-      var pull = dx;
-      /* Only the first slide resists (there is no photo before
-         it); pulling the last slide left reveals the loop
-         clone of the first. */
-      if (index === 0 && dx > 0){
-        pull = dx * 0.35;
-      }
-      track.style.transform =
-        "translateX(" + (-index * width + pull) + "px)";
+      drag.dx = dx;
+      track.style.transform = "translateX(calc("
+        + (-pos * 100) + "% + " + dx + "px))";
     });
-    function endDrag(){
-      if (!dragging){
-        startX = 0;
-        schedule(AUTO_MS);
-        return;
+    function endDrag(e){
+      if (!drag || e.pointerId !== drag.id){
+        holding = false; restart(); return;
       }
-      dragging = false;
+      var wasMoved = drag.moved;
+      var dx = drag.dx;
+      var dt = Math.max(1, Date.now() - drag.t);
+      drag = null;
+      holding = false;
       hero.classList.remove("is-dragging");
-      var threshold = Math.min(60, (hero.clientWidth || 1) * 0.18);
-      if (dx < -threshold){ advance(true); }
-      else if (dx > threshold){ go(index - 1, undefined, true); }
-      else { go(index, undefined, true); }
-      /* A brief rest after a manual swipe, then auto-advance
-         to the next photo resumes on its own. */
-      schedule(RESUME_MS);
-      suppressClick = true;
-      setTimeout(function(){ suppressClick = false; }, 350);
-      startX = 0; dx = 0;
+      if (wasMoved){
+        var w = hero.clientWidth || 1;
+        var flick = Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 24;
+        if (dx <= -Math.min(64, w * 0.16) || (flick && dx < 0)){
+          go(1); return;
+        }
+        if (dx >= Math.min(64, w * 0.16) || (flick && dx > 0)){
+          go(-1); return;
+        }
+        paint(true);             /* settle back */
+      }
+      restart();
     }
     hero.addEventListener("pointerup", endDrag);
     hero.addEventListener("pointercancel", endDrag);
-    hero.addEventListener("click", function(e){
-      if (suppressClick){ e.preventDefault(); e.stopPropagation(); }
-    }, true);
-    hero.addEventListener("dragstart", function(e){ e.preventDefault(); });
-    /* Full screen: the real thing where the platform allows it,
-       a full-viewport overlay where a phone webview refuses. */
-    function setOverlay(on){
-      hero.classList.toggle("is-overlay", on);
-      document.body.classList.toggle("hero-overlay-open", on);
-      fsBtn.setAttribute("aria-label",
-        on ? "Exit full screen" : "View slider full screen");
-    }
-    fsBtn.addEventListener("click", function(){
-      if (hero.classList.contains("is-overlay")){ setOverlay(false); return; }
-      if (document.fullscreenElement){
-        if (document.exitFullscreen){ document.exitFullscreen(); }
-        return;
-      }
-      if (hero.requestFullscreen){
-        var p = null;
-        try { p = hero.requestFullscreen(); } catch (e) {}
-        if (p && p.catch){ p.catch(function(){ setOverlay(true); }); }
-      } else {
-        setOverlay(true);
-      }
-    });
-    document.addEventListener("fullscreenchange", function(){
-      fsBtn.setAttribute("aria-label", document.fullscreenElement
-        ? "Exit full screen" : "View slider full screen");
-    });
-    document.addEventListener("keydown", function(e){
-      if (e.key === "Escape" && hero.classList.contains("is-overlay")){
-        setOverlay(false);
-      }
-    });
-    go(0);
-    schedule();
+
+    paint(false);
+    restart();
   })();
   </script>
 
@@ -869,10 +776,10 @@
         if (!img.getAttribute("src")
             && !img.getAttribute("data-src")){ return; }
         if (img.closest && img.closest(".lightbox")){ return; }
-        /* Hero slider slides keep plain native lazy loading:
-           only the first is eager, the rest are asked for by
-           the slider itself as the visitor swipes to them —
-           this loader must not pull the whole set in early. */
+        /* Hero slider slides are the slider's own business:
+           the first is eager and it preloads the other five
+           in parallel right after first paint — this loader
+           must not touch them. */
         if (img.closest && img.closest(".hero-slide")){ return; }
         ahead.observe(img);
         near.observe(img);
@@ -1762,87 +1669,861 @@
     html{scroll-behavior:auto}
     .frame img{transition:none}
   }
+
+  /* ============================================================
+     PREMIUM LAYER — the demo look mixed into the real portfolio.
+     Same content, albums, videos and behaviour; only the
+     presentation changes: warm black, large elegant serif
+     headings, small gold uppercase labels with thin rules,
+     generous whitespace, soft shadows, slow hover zoom and a
+     smooth fade-in on scroll. Home Selected Work shows the
+     Highlights large, one editorial frame at a time; tapping a
+     category still opens the existing albums with every photo.
+     ============================================================ */
+  :root{
+    --bg:#0a0908; --bg2:#12100d; --panel:#171410;
+    --line:rgba(201,164,92,.18);
+    --cream:#f2ead9; --muted:#b8ad97; --faint:#8d8271;
+    --sans:"Jost",system-ui,sans-serif;
+  }
+  body{font-weight:300;font-size:17px;line-height:1.75;letter-spacing:.01em}
+  input,select,textarea{font-weight:400}
+  ::selection{background:var(--gold);color:#141005}
+
+  /* header / nav — quiet, wide-tracked; one gold pill active */
+  .topbar{padding:12px clamp(16px,4vw,48px)}
+  .brand .name{font-size:16px;letter-spacing:.3em;font-weight:600}
+  .topnav a{font-size:11.5px;font-weight:500;letter-spacing:.24em;padding:13px 14px}
+  .topnav a.book{padding:12px 20px}
+  .btn{font-weight:500;letter-spacing:.22em;padding:16px 34px}
+  .btn-ghost{border-color:rgba(201,164,92,.55)}
+
+  /* hero headline — larger, calmer, more air */
+  .hero .place{font-size:11.5px;font-weight:500;letter-spacing:.42em;margin-bottom:22px}
+  .hero .place::before{width:56px}
+  .hero h1{font-size:clamp(54px,8.6vw,104px);letter-spacing:.02em;line-height:1.02}
+  .hero .offer{font-size:clamp(17px,2.4vw,21px);line-height:1.7;margin-top:28px}
+  .hero .offer strong{font-weight:500}
+  .hero .by{margin-top:14px;font-size:15.5px}
+  .hero .by strong{font-weight:500}
+  .hero-actions{margin-top:38px;gap:14px}
+  .hero-caption .cap-cat{font-weight:500;letter-spacing:.38em;font-size:10.5px}
+  .hero-caption .cap-text{font-size:clamp(28px,3.8vw,42px)}
+
+  /* trust strip — centred, hairline gold rules */
+  .strip{justify-content:center;text-align:center;padding:32px clamp(20px,5vw,56px);
+    border-top:1px solid rgba(201,164,92,.16);border-bottom:1px solid rgba(201,164,92,.16);
+    font-size:11px;font-weight:400;letter-spacing:.28em;gap:14px 48px}
+  .strip span b{font-weight:500}
+
+  /* sections — generous whitespace, centred editorial heads */
+  section{padding:clamp(92px,14vh,152px) clamp(20px,5vw,56px) 0}
+  .sec-head{flex-direction:column;align-items:center;text-align:center;gap:0;
+    margin-bottom:clamp(48px,7vh,76px)}
+  .sec-head .kicker{font-size:11px;font-weight:500;letter-spacing:.44em;margin:0}
+  .sec-head .kicker::after{content:"";display:block;width:56px;height:1px;
+    background:var(--gold);opacity:.85;margin:20px auto 24px}
+  .sec-head h2{font-size:clamp(44px,7.5vw,70px);letter-spacing:.03em;line-height:1.06}
+  .sec-head p.lede{margin:24px auto 0;font-size:16.5px;max-width:52ch}
+  /* About keeps its left-aligned head beside the portrait */
+  .about-head{align-items:flex-start;text-align:left}
+  .about-head .kicker::after{margin-left:0;margin-right:0}
+
+  /* philosophy — the quiet quote band */
+  .philosophy{text-align:center}
+  .philosophy blockquote{margin:0 auto;font-style:italic;font-weight:400;
+    font-size:clamp(34px,6.2vw,56px);line-height:1.28;max-width:24ch;letter-spacing:.01em}
+  .philosophy p{margin:30px auto 0;max-width:62ch;font-size:16.5px}
+
+  /* stories — borderless, large frames, soft shadow, slow zoom */
+  .stories{gap:clamp(56px,8vh,88px)}
+  @media(min-width:860px){.stories{gap:clamp(40px,5vw,72px)}}
+  .story-card{border:none;border-radius:0;background:transparent;overflow:visible}
+  .story-card .media{border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .story-card .media img{transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+  .story-card .body{padding:32px 2px 0;gap:12px}
+  .story-card .num{font-size:20px;letter-spacing:.06em}
+  .story-card h3{font-size:clamp(36px,4.8vw,47px);letter-spacing:.03em}
+  .story-card .where{font-size:11px;font-weight:500;letter-spacing:.32em}
+  .story-card p.desc{font-size:16px}
+  .story-card .tags{gap:10px;padding-top:14px}
+  .story-card .tags span{font-weight:400;letter-spacing:.22em;padding:8px 16px;
+    border-color:rgba(201,164,92,.35)}
+  .story-card a.cta{font-weight:500;letter-spacing:.24em;font-size:11.5px}
+  .story-card .media .tag{font-weight:500;letter-spacing:.26em;border-radius:2px}
+
+  /* filter chips — centred, wide-tracked */
+  .chips{justify-content:center;gap:10px;margin-bottom:clamp(44px,7vh,68px)}
+  .chip{font-weight:500;letter-spacing:.22em;font-size:11.5px;padding:13px 24px;
+    border-color:rgba(201,164,92,.35)}
+
+  /* Selected Work — Highlights large, editorial, one frame at a
+     time on a phone, two calm columns on desktop. Album grids
+     inside the categories keep their own dense layout. */
+  #gallery .masonry{columns:1;column-gap:0}
+  @media(min-width:860px){#gallery .masonry{columns:2;column-gap:clamp(44px,5vw,72px)}}
+  #gallery .frame{margin:0 0 clamp(56px,9vh,88px)}
+  .frame .shot{border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .frame img{transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+  .frame figcaption{padding:20px 2px 0;align-items:baseline}
+  .frame figcaption .t{font-family:var(--serif);font-weight:500;
+    font-size:clamp(22px,2.6vw,27px);letter-spacing:.03em;line-height:1.2}
+  .frame figcaption .c{font-weight:500;letter-spacing:.34em;font-size:10.5px;padding-top:8px}
+  .frame .video-thumb{border:none;border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .frame video.reel-video{border:none;border-radius:2px}
+  @media(hover:hover){
+    .frame:hover img{transform:scale(1.055)}
+    .story-card:hover .media img{transform:scale(1.05)}
+    .album-card:hover .album-cover img{transform:scale(1.05)}
+  }
+
+  /* album cards — borderless covers that open the full albums */
+  .album-card{border:none;border-radius:0;background:transparent;overflow:visible}
+  .album-card .album-cover{border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .album-card .album-cover img{transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+  .album-card .album-cover .tag{font-weight:500;letter-spacing:.26em;border-radius:2px}
+  .album-card .album-body{padding:clamp(28px,4vw,44px) clamp(2px,3vw,44px);gap:13px}
+  .album-card .album-kicker{font-weight:500;letter-spacing:.34em;font-size:11px}
+  .album-card .album-title{font-size:clamp(38px,5vw,52px);letter-spacing:.03em}
+  .album-card .album-desc{font-size:16px}
+  .album-card .album-cta{font-weight:500;letter-spacing:.24em;font-size:11.5px;margin-top:16px}
+  .album-head .album-kicker{font-weight:500;letter-spacing:.4em;font-size:11px}
+  .album-head h3{font-size:clamp(42px,7vw,64px);letter-spacing:.03em}
+  .album-head .album-sub{font-size:16px;margin-top:16px}
+  .album-back{font-weight:500;letter-spacing:.2em;font-size:11.5px;padding:15px 28px}
+  .album-grid{gap:34px 20px}
+  .album-grid.album-masonry{column-gap:20px}
+  .album-grid.album-masonry .frame{margin-bottom:34px}
+  .screen-foot{margin-top:56px}
+
+  /* services — numbered editorial rows, thin gold rules */
+  .service{padding:clamp(38px,6vh,52px) 2px;gap:12px;
+    border-top:1px solid rgba(201,164,92,.22);transition:padding-left .5s ease}
+  .service:last-child{border-bottom:1px solid rgba(201,164,92,.22)}
+  @media(hover:hover) and (min-width:820px){.service:hover{padding-left:16px}}
+  .service .no{font-size:23px}
+  .service h3{font-size:clamp(34px,4.6vw,45px);letter-spacing:.03em}
+  .service p{font-size:16px}
+  .service .price{font-weight:500;letter-spacing:.3em;font-size:11.5px;color:var(--gold);margin-top:16px}
+  .service a.enquire{font-weight:500;letter-spacing:.24em;font-size:11.5px}
+
+  /* cinematic film — borderless, caption beneath */
+  .film{border:none;border-radius:0;background:transparent;overflow:visible}
+  .film .video-shell{border-radius:2px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .film figcaption{background:transparent;padding:30px 2px 0}
+  .film h3{font-size:clamp(34px,5vw,48px);letter-spacing:.03em}
+  .film figcaption p{font-size:16px;margin-top:12px}
+  .film .film-meta{font-weight:500;letter-spacing:.3em;font-size:10.5px}
+  .reel-card{border-radius:2px;border-color:rgba(201,164,92,.22)}
+  .reel-card h3{font-size:32px;letter-spacing:.03em}
+
+  /* about — portrait with a gold corner, calm copy */
+  .portrait{position:relative;display:inline-block}
+  .portrait::before{content:"";position:absolute;inset:-16px auto auto -16px;
+    width:110px;height:110px;border-top:1px solid var(--gold);
+    border-left:1px solid var(--gold);opacity:.75;z-index:2;pointer-events:none}
+  .portrait img{width:min(340px,78vw);border:none;border-radius:2px;
+    box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .about-head .portrait-line{font-weight:500;letter-spacing:.3em;font-size:10.5px}
+  .about-card{border:none;border-top:1px solid rgba(201,164,92,.22);
+    border-radius:0;background:transparent;padding:34px 2px 0}
+  .about-card .who{font-size:38px;letter-spacing:.03em}
+  .about-card .role{font-weight:500;letter-spacing:.3em;font-size:11px;margin-top:6px}
+  .gear{margin-top:30px;padding-top:10px;border-top:1px solid rgba(201,164,92,.16)}
+  .gear li{padding:13px 0;font-size:15.5px}
+  .gear li span:first-child{font-weight:500;letter-spacing:.26em;font-size:10.5px}
+  .gear li span:last-child{font-weight:400}
+  .about-copy p{font-size:17.5px;line-height:1.85;margin-bottom:22px}
+  .about-copy p strong{font-weight:500}
+  .about-copy .sig{font-size:34px;margin-top:32px}
+
+  /* process + faq */
+  .steps{gap:36px;margin-bottom:72px}
+  .step{border-top:1px solid rgba(201,164,92,.4);padding-top:28px}
+  .step .no{font-size:24px;margin-bottom:10px}
+  .step h3{font-size:29px;letter-spacing:.03em;margin-bottom:10px}
+  .step p{font-size:15.5px}
+  .faq details{border-top:1px solid rgba(201,164,92,.18)}
+  .faq details:last-child{border-bottom:1px solid rgba(201,164,92,.18)}
+  .faq summary{font-size:25px;letter-spacing:.02em;padding:22px 2px;min-height:64px}
+  .faq .answer{font-size:16px;padding-bottom:28px}
+
+  /* booking */
+  .book-wrap{border:1px solid rgba(201,164,92,.25);border-radius:2px}
+  .book-side h3{font-size:clamp(38px,5vw,52px);letter-spacing:.03em;margin-bottom:20px}
+  .book-side p{font-size:16px}
+  .contact-line{padding:20px 0}
+  .contact-line .lbl{font-weight:500;letter-spacing:.3em;font-size:10.5px}
+  .contact-line a,.contact-line .val{font-weight:400;font-size:17px}
+  .book-form{padding:clamp(34px,5vw,60px)}
+  .field{margin-bottom:24px}
+  label{font-weight:500;letter-spacing:.26em;font-size:10.5px;margin-bottom:10px}
+  input,select,textarea{border-radius:2px;background:#0d0b09;
+    border-color:rgba(201,164,92,.28);padding:16px 18px}
+  .form-note{font-size:14px;margin-top:20px}
+
+  /* footer — the quiet close */
+  footer{padding:clamp(100px,15vh,148px) clamp(20px,5vw,56px) 56px}
+  .foot-inner{border-top:1px solid rgba(201,164,92,.18);padding-top:clamp(56px,9vh,84px)}
+  .foot-name{font-size:clamp(26px,5vw,38px);font-weight:500;letter-spacing:.34em;padding-left:.34em;margin-top:30px}
+  .foot-place{font-weight:400;letter-spacing:.42em;font-size:10.5px;padding-left:.42em;margin-top:16px}
+  .foot-contact{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:34px;gap:2px 22px}
+  .foot-contact a.foot-email{text-transform:none;letter-spacing:normal}
+  .foot-rule{width:56px;margin:40px 0 28px}
+  .foot-copy{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+  /* signoff — the name written out one last time, cream into gold,
+     tagline beneath, short gold rule to close */
+  .foot-signoff{margin-bottom:clamp(56px,9vh,84px)}
+  .foot-signoff-name{font-family:var(--serif);font-size:clamp(16px,4.6vw,34px);
+    font-weight:500;letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;
+    color:var(--cream);margin:0;line-height:1.3;white-space:nowrap}
+  .foot-signoff-name span{color:var(--gold)}
+  .foot-signoff-tag{font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(16px,2.4vw,20px);color:var(--muted);margin:22px 0 0;line-height:1.4}
+  .foot-signoff-rule{width:64px;height:1px;background:var(--gold);margin:34px auto 0}
+  .foot-follow{color:var(--gold-soft);font-size:11px;font-weight:500;letter-spacing:.34em;
+    text-transform:uppercase;margin:0;padding-left:.34em}
+  .foot-handle{font-family:var(--serif);font-size:clamp(32px,5vw,44px);font-weight:500;
+    letter-spacing:.02em;color:var(--cream);text-decoration:none;margin-top:18px;line-height:1.15;
+    display:inline-flex;align-items:center;gap:14px;transition:color .25s}
+  .foot-handle svg{flex:none;color:var(--gold);transition:color .25s}
+  .foot-handle:hover{color:var(--gold-soft)}
+  .foot-handle:hover svg{color:var(--gold-soft)}
+  .foot-contact a.foot-wa{display:inline-flex;align-items:center;gap:8px}
+  .foot-contact a.foot-wa svg{flex:none;color:var(--gold);transition:color .25s}
+  .foot-contact a.foot-wa:hover svg{color:var(--gold-soft)}
+  .foot-bottom{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    gap:16px;margin-top:clamp(64px,10vh,96px)}
+  .foot-brand{justify-self:start;text-align:left;color:var(--muted);font-size:10.5px;
+    font-weight:500;letter-spacing:.26em;text-transform:uppercase;line-height:1.7}
+  .foot-bottom .foot-logo{height:46px;width:auto;justify-self:center}
+  .foot-top{justify-self:end;text-align:right;color:var(--muted);font-size:10.5px;font-weight:500;
+    letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:12px 0 12px 12px;
+    transition:color .25s}
+  .foot-top span{color:var(--gold);margin-left:10px}
+  .foot-top:hover{color:var(--gold-soft)}
+
+  .bottombar a{font-weight:500;letter-spacing:.16em}
+  .lightbox img{border-radius:2px}
+
+  /* smooth fade-in on scroll — content is never held hidden:
+     the animation only plays once an element is seen */
+  @media(prefers-reduced-motion:no-preference){
+    .reveal.in{animation:premiumIn 1.1s cubic-bezier(.22,.61,.21,1) both}
+    .pm-in{animation:premiumIn 1s cubic-bezier(.22,.61,.21,1) both}
+    @keyframes premiumIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .frame img,.story-card .media img,.album-card .album-cover img{transition:none}
+  }
+
+  /* phones — same premium rhythm, thumb-sized targets kept */
+  @media(max-width:760px){
+    .topnav a{font-size:10.5px;letter-spacing:.05em;padding:12px 5px;font-weight:500}
+    .topnav a.book{padding:11px 10px}
+    .hero h1{font-size:47px;letter-spacing:.03em}
+    .hero .place{font-size:10.5px;letter-spacing:.3em;margin-bottom:14px}
+    .hero .offer{font-size:16px;margin-top:18px}
+    .hero-actions{margin-top:26px}
+    .hero-actions .btn{letter-spacing:.14em;font-size:11.5px;padding:14px 8px}
+    .strip{padding:26px 22px;letter-spacing:.2em}
+    section{padding:88px 22px 0}
+    .sec-head{margin-bottom:44px}
+    .sec-head h2{font-size:45px}
+    .sec-head p.lede{font-size:15.5px;margin-top:20px}
+    .philosophy blockquote{font-size:36px}
+    .philosophy p{font-size:15.5px}
+    .stories{gap:60px}
+    .story-card{border:none;border-radius:0;box-shadow:none}
+    .story-card .media{aspect-ratio:4/3}
+    .story-card .media.media-group{aspect-ratio:5730/3418}
+    .story-card .media.media-natural{aspect-ratio:3/2}
+    .story-card .body{padding:28px 2px 0}
+    .story-card h3{font-size:38px}
+    .chips{gap:7px;margin-bottom:44px}
+    .chip{min-height:48px;padding:12px 16px;font-size:10.5px;letter-spacing:.14em}
+    #gallery .frame{margin-bottom:54px}
+    .frame .shot,.frame video.reel-video,.frame .video-thumb{border-radius:2px}
+    .frame figcaption{padding-top:16px}
+    .frame figcaption .t{font-size:23px}
+    .album-card{border-radius:0;box-shadow:none;margin-top:8px}
+    .album-card .album-body{padding:28px 2px 0}
+    .album-card .album-title{font-size:38px}
+    .album-head h3{font-size:42px}
+    .album-grid{gap:26px 12px}
+    .album-grid.album-masonry .frame{margin-bottom:26px}
+    .service{border:none;border-top:1px solid rgba(201,164,92,.22);border-radius:0;
+      background:transparent;padding:36px 2px;margin-bottom:0}
+    .service:last-child{border-bottom:1px solid rgba(201,164,92,.22)}
+    .service h3{font-size:34px}
+    .film{border-radius:0}
+    .film figcaption{padding:24px 2px 0}
+    .film h3{font-size:34px}
+    .about-card{border-radius:0;padding:30px 2px 0}
+    .about-copy p{font-size:16.5px}
+    .steps{gap:28px 18px;margin-bottom:56px}
+    .faq summary{font-size:22px}
+    .book-wrap{border-radius:2px}
+    .book-side,.book-form{padding:34px 24px}
+    input,select,textarea{border-radius:2px}
+    footer{padding:96px 22px 48px}
+    .foot-name{font-size:24px;letter-spacing:.26em;padding-left:.26em}
+    .foot-contact{flex-direction:column;gap:0}
+    .foot-contact .sep{display:none}
+    .foot-contact a,.foot-contact .handle{padding:11px 12px}
+    .foot-follow{font-size:10px;letter-spacing:.28em;padding-left:.28em}
+    .foot-bottom{gap:10px;margin-top:56px}
+    .foot-brand,.foot-top{font-size:9px;letter-spacing:.18em}
+    .foot-bottom .foot-logo{height:36px}
+    .foot-top span{margin-left:6px}
+  }
+  @media(max-width:400px){
+    .hero h1{font-size:43px}
+    .sec-head h2{font-size:41px}
+  }
+  /* ============================================================
+     DEMO START — home opens exactly like the premium demo:
+     TSS.NIROB top bar (WORK / SERVICES / CONTACT), full-screen
+     saree portrait hero, quiet intro, Selected Work large.
+     WORK opens the albums screen; below stays as before.
+     ============================================================ */
+  .topbar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:18px clamp(20px,5vw,56px);transition:background .5s ease,padding .5s ease}
+  .topbar.scrolled{background:rgba(10,9,8,.88);backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);padding-top:13px;padding-bottom:13px;
+    border-bottom:1px solid rgba(201,164,92,.14)}
+  .brand .name{display:block;font-family:var(--serif);font-size:18px;font-weight:600;
+    letter-spacing:.34em;text-transform:none;color:var(--cream)}
+  .brand .name span{color:var(--gold)}
+  .topnav{gap:clamp(18px,4vw,42px)}
+  .topnav a{font-size:11px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--cream);opacity:.88;padding:12px 0;border-radius:0;position:relative}
+  .topnav a::after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1px;
+    background:var(--gold);transition:width .45s ease}
+  .topnav a:hover{opacity:1;color:var(--cream)}
+  .topnav a:hover::after{width:100%}
+  .topnav a.active{background:transparent;color:var(--gold-soft);opacity:1}
+  .topnav a.active:hover{background:transparent;color:var(--gold-soft)}
+  .topnav a.active::after{width:100%}
+  @media(max-width:760px){
+    .topbar{padding:14px 18px}
+    .brand .name{font-size:15px;letter-spacing:.2em}
+    .topnav{gap:15px}
+    .topnav a{font-size:10px;letter-spacing:.16em;padding:12px 0}
+  }
+
+  .hero-premium{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    justify-content:center;text-align:center;overflow:hidden;background:#0a0908}
+  .hero-premium .hero-img{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 28%}
+  @media(prefers-reduced-motion:no-preference){
+    .hero-premium .hero-img{animation:heroZoom 14s ease-out both}
+    @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+    .hero-premium .hero-content{animation:heroIn 1.6s .25s ease both}
+    @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  }
+  .hero-premium::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(10,9,8,.42) 0%,rgba(10,9,8,0) 32%,
+      rgba(10,9,8,.18) 58%,rgba(10,9,8,.92) 100%)}
+  .hero-premium .hero-content{position:relative;z-index:2;
+    padding:0 22px clamp(72px,11vh,112px)}
+  .hero-premium .hero-label{margin:0;font-size:11px;font-weight:400;
+    letter-spacing:.42em;text-transform:uppercase;color:#e8cf96;
+    text-shadow:0 1px 14px rgba(0,0,0,.7)}
+  .hero-premium h1{font-family:var(--serif);font-weight:500;margin:18px 0 20px;
+    font-size:clamp(46px,11.5vw,120px);line-height:1.02;letter-spacing:.14em;
+    color:var(--cream);text-shadow:0 4px 40px rgba(0,0,0,.55)}
+  .hero-premium h1 .thin{display:block;font-size:.42em;letter-spacing:.62em;
+    color:var(--gold);margin-bottom:.5em;font-weight:400;padding-left:.62em}
+  .hero-premium .tagline{margin:0;font-family:var(--serif);font-style:italic;
+    font-size:clamp(20px,4.5vw,27px);color:#efe3c8}
+  .hero-premium .place{margin:24px 0 0;font-size:11px;font-weight:400;
+    letter-spacing:.42em;text-transform:uppercase;color:var(--muted);padding-left:.42em}
+  .scroll-cue{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);
+    width:1px;height:52px;background:linear-gradient(var(--gold),transparent);overflow:hidden}
+  @media(prefers-reduced-motion:no-preference){
+    .scroll-cue::after{content:"";position:absolute;inset:0;background:#0a0908;
+      animation:cue 2.4s ease-in-out infinite}
+    @keyframes cue{0%{transform:translateY(-100%)}55%{transform:translateY(0)}
+      100%{transform:translateY(100%)}}
+  }
+  @media(max-width:760px){
+    .hero-premium .hero-content{padding-bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hero-premium .hero-label{letter-spacing:.3em;font-size:10px}
+    .scroll-cue{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:34px}
+  }
+
+  /* Hero slider — six saree portraits sliding full-screen
+     behind the same premium text. Controls sit low centre,
+     clear of the phone bottom bar: thin long arrows and a
+     serif counter, as Nirob marked in his screenshot. */
+  .hero-premium{cursor:grab;touch-action:pan-y}
+  .hero-premium.is-dragging{cursor:grabbing}
+  .hero-premium .hero-track{position:absolute;inset:0;display:flex;
+    will-change:transform;transition:transform .65s cubic-bezier(.22,.61,.21,1)}
+  .hero-premium.is-dragging .hero-track{transition:none}
+  .hero-premium .hero-slide{position:relative;flex:0 0 100%;height:100%;
+    overflow:hidden;background:#141310}
+  .hero-premium .hero-slide img{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;pointer-events:none}
+  .hero-premium .hero-content{pointer-events:none}
+  .hs-controls{position:absolute;z-index:3;left:0;right:0;bottom:22px;
+    display:flex;align-items:center;justify-content:center;
+    gap:clamp(18px,4vw,34px)}
+  .hs-arrow{appearance:none;-webkit-appearance:none;background:none;border:0;
+    margin:0;padding:14px 6px;cursor:pointer;color:var(--cream);
+    filter:drop-shadow(0 1px 8px rgba(0,0,0,.75));
+    transition:color .3s ease,transform .3s ease}
+  .hs-arrow svg{display:block;width:58px;height:12px}
+  .hs-arrow:hover{color:var(--gold-soft)}
+  .hs-prev:hover{transform:translateX(-3px)}
+  .hs-next:hover{transform:translateX(3px)}
+  .hs-arrow:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .hs-count{margin:0;font-family:var(--serif);font-size:19px;font-weight:500;
+    letter-spacing:.22em;color:var(--cream);
+    text-shadow:0 1px 10px rgba(0,0,0,.8);
+    min-width:74px;text-align:center}
+  .hs-count .hs-slash{font-style:italic;color:var(--gold-soft);margin:0 .08em}
+  @media(max-width:760px){
+    .hs-controls{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hs-arrow svg{width:46px}
+    .hs-count{font-size:17px;min-width:66px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-premium .hero-track{transition:none}
+    .hs-arrow{transition:none}
+  }
+
+  .intro{text-align:center;padding-top:clamp(80px,12vw,128px);padding-bottom:0}
+  .intro .intro-label{margin:0;font-size:11px;font-weight:500;letter-spacing:.44em;
+    text-transform:uppercase;color:var(--gold)}
+  .intro p.intro-line{font-family:var(--serif);font-weight:400;
+    font-size:clamp(24px,5vw,37px);line-height:1.45;max-width:44rem;margin:26px auto 0}
+  .intro p.intro-line em{color:var(--gold);font-style:italic}
+
+  /* Selected Work — demo editorial grid, large frames */
+  .work-grid{display:grid;grid-template-columns:1fr;gap:clamp(52px,9vw,80px)}
+  .work-item{display:block;width:100%;text-align:left;background:none;border:0;
+    padding:0;cursor:pointer;color:inherit;font:inherit}
+  .work-item:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .work-frame{position:relative;overflow:hidden;background:var(--panel);
+    box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .work-frame img{width:100%;height:100%;object-fit:cover;
+    transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+  @media(hover:hover){.work-item:hover .work-frame img{transform:scale(1.055)}}
+  .work-frame .play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+    color:var(--cream);background:rgba(10,9,8,.45);border:1px solid rgba(201,164,92,.7);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .work-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:18px 3px 0}
+  .work-cap .cap-title{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:.05em}
+  .work-cap .cap-cat{font-size:10.5px;font-weight:500;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  .wf-tall{aspect-ratio:3/4}.wf-tall img{object-position:center 22%}
+  .wf-wide{aspect-ratio:4/3}
+  .wf-cine{aspect-ratio:9/13}.wf-cine img{object-position:center 30%}
+  @media(min-width:820px){
+    .work-grid{grid-template-columns:repeat(12,1fr);
+      gap:clamp(48px,6vw,88px) clamp(26px,3.5vw,48px);align-items:start}
+    .w1{grid-column:1/8}.w2{grid-column:8/13;margin-top:144px}
+    .w3{grid-column:2/9}.w4{grid-column:9/13;margin-top:-64px}
+    .w5{grid-column:1/9}.w6{grid-column:9/13;margin-top:96px}
+    .w7{grid-column:1/9}.w8{grid-column:9/13;margin-top:120px}
+    .w9{grid-column:2/9}.w10{grid-column:9/13}
+    .w11{grid-column:1/7}.w12{grid-column:7/13;margin-top:144px}
+    .w13{grid-column:2/8}.w14{grid-column:8/13;margin-top:96px}
+    .wf-wide{aspect-ratio:3/2}
+  }
+  .work-more{text-align:center;margin-top:clamp(56px,9vh,88px)}
+  .work-more button{min-height:54px;padding:15px 38px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--gold-soft);border:1px solid var(--gold-dim);
+    font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+    transition:border-color .25s,color .25s}
+  .work-more button:hover{border-color:var(--gold);color:var(--cream)}
+
+  .quote-band{max-width:none;background:var(--bg2);text-align:center;
+    border-top:1px solid rgba(201,164,92,.16);border-bottom:1px solid rgba(201,164,92,.16);
+    padding-bottom:clamp(92px,14vh,152px)}
+  .quote-band blockquote{margin:0 auto;font-family:var(--serif);font-style:italic;
+    font-weight:400;font-size:clamp(30px,6.5vw,54px);line-height:1.3;max-width:52rem}
+  .quote-band blockquote em{color:var(--gold)}
+  .quote-band .quote-by{display:block;margin-top:36px;font-size:11px;font-weight:500;
+    letter-spacing:.44em;text-transform:uppercase;color:var(--gold)}
+
+  /* Albums live behind WORK: hidden in the page flow, opened as
+     their own full screen (the existing screen-view). */
+  #works{display:none}
+  #works.screen-view{display:block}
+  .screen-close{position:absolute;top:max(18px,env(safe-area-inset-top,0px));
+    right:clamp(16px,4vw,44px);z-index:5;width:50px;height:50px;border-radius:50%;
+    cursor:pointer;display:grid;place-items:center;color:var(--cream);font-size:17px;
+    background:rgba(10,9,8,.55);border:1px solid rgba(201,164,92,.55);
+    transition:border-color .25s,color .25s}
+  .screen-close:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .album-index{display:grid;grid-template-columns:1fr;gap:clamp(40px,7vw,56px)}
+  .album-index[hidden]{display:none}
+  @media(min-width:820px){.album-index{grid-template-columns:1fr 1fr;gap:56px 44px}}
+  .album-index-card{display:block;width:100%;text-align:left;background:none;border:0;
+    padding:0;cursor:pointer;color:inherit;font:inherit}
+  .album-index-card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .album-index-card .idx-cover{position:relative;overflow:hidden;aspect-ratio:3/2;
+    background:var(--panel);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .album-index-card .idx-cover img{width:100%;height:100%;object-fit:cover;
+    transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+  .album-index-card .idx-cover.cine img{object-position:center 26%}
+  @media(hover:hover){.album-index-card:hover .idx-cover img{transform:scale(1.055)}}
+  .album-index-card .idx-body{padding:22px 3px 0;display:flex;flex-direction:column;gap:7px}
+  .album-index-card .idx-kicker{font-size:10.5px;font-weight:500;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--gold)}
+  .album-index-card .idx-title{font-family:var(--serif);font-weight:500;
+    font-size:clamp(32px,4.6vw,42px);line-height:1.1;letter-spacing:.03em}
+  .album-index-card .idx-desc{color:var(--muted);font-size:15.5px}
+  .album-index-card .idx-cta{margin-top:8px;font-size:11px;font-weight:500;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+
+
+  /* ============================================================
+     DEMO FONTS — typography copied exactly from tss-premium-demo:
+     Cormorant Garamond (400/500/600 + italics) for display,
+     Jost (300/400/500) for labels/nav/body. Same families,
+     weights, sizes and letter-spacing as the demo hero, applied
+     across nav, headings, labels and captions.
+     ============================================================ */
+  body{font-family:var(--sans);font-weight:300;line-height:1.7}
+  .brand .name{font-family:var(--serif);font-size:1.15rem;letter-spacing:.34em;font-weight:600}
+  .topnav a{font-family:var(--sans);font-size:.7rem;font-weight:400;letter-spacing:.3em}
+  .hero-premium .hero-label{font-family:var(--sans);font-size:.68rem;font-weight:400;letter-spacing:.42em}
+  .hero-premium h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,11.5vw,7.5rem);
+    line-height:1.02;letter-spacing:.14em;margin:1.1rem 0 1.2rem}
+  .hero-premium h1 .thin{font-size:.42em;letter-spacing:.62em;margin-bottom:.5em;font-weight:400;padding-left:0}
+  .hero-premium .tagline{font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.25rem,4.5vw,1.7rem)}
+  .hero-premium .place{font-family:var(--sans);font-size:.7rem;font-weight:400;
+    letter-spacing:.42em;margin-top:1.5rem;padding-left:0}
+  .intro .intro-label{font-family:var(--sans);font-size:.68rem;font-weight:400;letter-spacing:.42em}
+  .intro p.intro-line{font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.45}
+  .sec-head .kicker,.album-head .album-kicker,.album-card .album-kicker{
+    font-family:var(--sans);font-size:.68rem;font-weight:400;letter-spacing:.42em}
+  .sec-head h2,.album-head h3{font-family:var(--serif);font-weight:500;
+    font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.08;letter-spacing:.04em}
+  .album-card .album-title,.film h3,.book-side h3{font-family:var(--serif);font-weight:500;letter-spacing:.04em}
+  .work-cap .cap-title,.frame figcaption .t{font-family:var(--serif);font-size:1.45rem;
+    font-weight:500;letter-spacing:.05em}
+  .work-cap .cap-cat,.frame figcaption .c{font-family:var(--sans);font-size:.66rem;
+    font-weight:400;letter-spacing:.36em}
+  .philosophy blockquote{font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.9rem,6.5vw,3.4rem);line-height:1.3}
+  .service h3{font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:.05em;line-height:1.15}
+  .service .no{font-family:var(--serif);font-style:italic;font-size:1.1rem}
+  .service .price,.service a.enquire{font-family:var(--sans);font-size:.68rem;
+    font-weight:400;letter-spacing:.34em}
+  .about-copy .sig{font-family:var(--serif);font-style:italic;font-size:2rem}
+  .foot-name{font-family:var(--serif);font-size:clamp(1.8rem,7vw,2.8rem);
+    letter-spacing:.3em;font-weight:500;padding-left:.3em}
+  .foot-place{font-family:var(--sans);font-size:.68rem;font-weight:400;letter-spacing:.42em}
+  .btn,.chip,.album-back,.album-card .album-cta{font-family:var(--sans);font-weight:400}
+  @media(max-width:760px){
+    .brand .name{font-size:.95rem;letter-spacing:.2em}
+    .topnav a{font-size:.62rem;letter-spacing:.16em}
+    .hero-premium .hero-label{letter-spacing:.3em;font-size:.62rem}
+    .sec-head h2,.album-head h3{font-size:clamp(2.4rem,7vw,4.2rem)}
+    .foot-name{font-size:clamp(1.8rem,7vw,2.8rem);letter-spacing:.3em;padding-left:.3em}
+  }
 </style>
+<noscript><style>#works{display:block}.hs-controls{display:none}</style></noscript>
 
-  <!-- TRUST STRIP — real facts only -->
-  <div class="strip" aria-label="At a glance">
-    <span><b>Based in</b>&nbsp; Dhaka</span>
-    <span><b>Photo</b>&nbsp; + Reels</span>
-    <span><b>Style</b>&nbsp; Candid-first</span>
-    <span><b>Home ground</b>&nbsp; Southeast University</span>
-  </div>
-
-  <!-- PHILOSOPHY -->
-  <section class="philosophy reveal" aria-label="Approach">
-    <blockquote>The best frame is rarely posed. It happens <em>between</em> the poses.</blockquote>
-    <p>I shoot quietly and wait — for the laugh before the group photo, the cap placed on a father's head, the second a team realises it has won. That is the whole method: calm presence, honest frames.</p>
+  <!-- INTRO — the demo's quiet opening line -->
+  <section class="intro" aria-label="Introduction">
+    <div class="reveal">
+      <p class="intro-label">The Silent Shutter</p>
+      <p class="intro-line">Some moments arrive quietly — a glance, a held breath, light falling just so.
+      I keep them <em>before they disappear.</em></p>
+    </div>
   </section>
 
-  <!-- SELECTED STORIES -->
-  <section id="stories" aria-labelledby="stories-h">
+  <!-- SELECTED WORK — the demo's large editorial frames.
+       Tapping a frame opens its full album; the Cinematic frame
+       opens the Cinematic screen where the reel plays. -->
+  <section id="selected" aria-labelledby="selected-h">
     <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Selected Stories</p>
-        <h2 id="stories-h">Stories, not just <em>categories</em></h2>
-      </div>
-      <p class="lede">Every shoot has a beginning, a peak and a quiet ending. Tap a story to open its full album — every frame from the day is inside.</p>
+      <p class="kicker">Portfolio</p>
+      <h2 id="selected-h">Selected <em>Work</em></h2>
     </div>
 
-    <div class="stories">
-      <article class="story-card reveal">
-        <div class="media media-group">
-          <span class="tag">Convocation</span>
-          <img draggable="false" src="assets/8dbf88812ca2b033.jpg" srcset="assets/84eb6b240df59058.jpg 360w, assets/8dbf88812ca2b033.jpg 640w, assets/f3a863d54ca9dd1f.jpg 1000w" sizes="(max-width:760px) 210px, 550px" data-full="assets/3319ef2b1cd1187f.jpg" alt="A group of graduates in black and red gowns posing together at the Southeast 9th Convocation" width="5730" height="3418" loading="lazy" decoding="async">
-        </div>
-        <div class="body">
-          <p class="num">Story No. 01</p>
-          <h3>Southeast 9th Convocation</h3>
-          <p class="where">Southeast University · Dhaka</p>
-          <p class="desc">Years of study end in a single afternoon — gowns, caps, family photographs on the lawn. I follow the graduates and the people who carried them here, catching pride before it is posed. All 32 frames from the day are inside this album.</p>
-          <div class="tags"><span>Graduation</span><span>Family</span><span>32 Frames</span></div>
-          <div class="cta-row">
-            <a class="cta open-album" href="#works" data-open-album="convocation" aria-label="Open the Southeast 9th Convocation album — all 32 photos">Open the album — all 32 photos →</a>
-            <a class="cta" href="#book" data-service="Convocation">Book similar coverage →</a>
-          </div>
-        </div>
-      </article>
+    <div class="work-grid">
+      <button class="work-item w1 reveal" type="button" data-open-album="convocation"
+              aria-label="Open the Convocation album — all 32 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/8b02ee5996838e32.jpg"
+               srcset="assets/9972be91bbe175e9.jpg 360w, assets/8b02ee5996838e32.jpg 601w, assets/8e2eb924d09c0124.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 640px" data-full="assets/e0487ff1497e7a4e.jpg"
+               alt="A graduate in a black and red gown and cap holding her Southeast University certificate folder and a bouquet, smiling at the camera"
+               width="1069" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">The Certificate</span><span class="cap-cat">Convocation</span></span>
+      </button>
 
-      <article class="story-card reveal">
-        <div class="media media-natural">
-          <span class="tag">Tournament</span>
-          <img draggable="false" src="assets/316063421b17c148.jpg" srcset="assets/d35cd19414b1ddde.jpg 360w, assets/316063421b17c148.jpg 640w, assets/1dd0682569f7ef78.jpg 1000w" sizes="(max-width:760px) 210px, 550px" data-full="assets/1c49cebad44a5e5f.jpg" alt="A youth girls' football team in red jerseys posing together on the pitch at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async">
-        </div>
-        <div class="body">
-          <p class="num">Story No. 02</p>
-          <h3>Dhaka Tiki Taka 2025</h3>
-          <p class="where">Youth Football Tournament · Dhaka</p>
-          <p class="desc">A full day of youth football — first goals, pure emotion, medals and trophies — closing with a prize-giving graced by BFF President Tabith Awal and Vice President Fahad Karim. All 21 frames from the day are inside this album.</p>
-          <div class="tags"><span>Youth Football</span><span>Prize Giving</span><span>21 Frames</span></div>
-          <div class="cta-row">
-            <a class="cta open-album" href="#works" data-open-album="tournament" aria-label="Open the Dhaka Tiki Taka 2025 album — all 21 photos">Open the album — all 21 photos →</a>
-            <a class="cta" href="#book" data-service="Tournament / Event">Book similar coverage →</a>
-          </div>
-        </div>
-      </article>
+      <button class="work-item w2 reveal" type="button" data-open-album="tanzila" data-session="s1"
+              aria-label="Open the Portrait album — Golden Hour, 18 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/da3d599d549d5f51.jpg"
+               srcset="assets/3cf56cb4ddca46e7.jpg 360w, assets/da3d599d549d5f51.jpg 640w, assets/ff774238f296709f.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 440px" data-full="assets/6a5094fbbb041384.jpg"
+               alt="Tanzila looking at the camera through a blurred tree branch"
+               width="1201" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Through the Leaves</span><span class="cap-cat">Portrait</span></span>
+      </button>
+
+      <button class="work-item w3 reveal" type="button" data-open-album="tanzila" data-session="s2"
+              aria-label="Open the Portrait album — Blue Hour, 5 photos">
+        <span class="work-frame wf-wide" style="display:block">
+          <img draggable="false" src="assets/fba1d67bfd4ff4f7.jpg"
+               srcset="assets/dd308a0dc9dec04b.jpg 360w, assets/fba1d67bfd4ff4f7.jpg 600w, assets/5032c940724c9cd6.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 640px" data-full="assets/3c1432e5a437f74e.jpg"
+               alt="A close portrait of Tanzila resting her cheek on her hand, looking at the camera in a blue patterned outfit"
+               width="1600" height="1067" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Blue Hour</span><span class="cap-cat">Portrait</span></span>
+      </button>
+
+      <button class="work-item w4 reveal" type="button" data-open-album="convocation"
+              aria-label="Open the Convocation album — all 32 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/3805fe127ddfc8b1.jpg"
+               srcset="assets/3b4c709755543314.jpg 360w, assets/3805fe127ddfc8b1.jpg 601w, assets/601ccc6edca5b23d.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 360px" data-full="assets/1d415754371c1fbf.jpg"
+               alt="A graduate holding her cap toward the camera at the Southeast 9th Convocation"
+               width="1069" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Cap in Hand</span><span class="cap-cat">Convocation</span></span>
+      </button>
+
+      <button class="work-item w5 reveal" type="button" data-open-album="tournament"
+              aria-label="Open the Tournament album — all 21 photos">
+        <span class="work-frame wf-wide" style="display:block">
+          <img draggable="false" src="assets/70f0153d1aa62e9a.jpg"
+               srcset="assets/56533b244fa7f9c7.jpg 360w, assets/70f0153d1aa62e9a.jpg 640w, assets/30f7aee09f261e3c.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 720px" data-full="assets/4b098593ca7d43f1.jpg"
+               alt="Young champions lifting the trophy at the Dhaka Tiki Taka 2025 prize-giving"
+               width="1600" height="1067" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Champions</span><span class="cap-cat">Tournament</span></span>
+      </button>
+
+      <button class="work-item w6 reveal" type="button" data-open-album="cinematic"
+              aria-label="Open Cinematic — watch The Pakistani Spy">
+        <span class="work-frame wf-cine" style="display:block">
+          <img draggable="false" src="assets/f4a1cbbd645c9374.jpg"
+               srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w"
+               sizes="(max-width:819px) 92vw, 360px" data-full="assets/c9eab51f2093c6e5.jpg"
+               alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, cinematic reel still"
+               width="720" height="1280" loading="lazy" decoding="async">
+          <span class="play-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </span>
+        <span class="work-cap"><span class="cap-title">The Pakistani Spy</span><span class="cap-cat">Cinematic</span></span>
+      </button>
+
+      <button class="work-item w7 reveal" type="button" data-open-album="convocation"
+              aria-label="Open the Convocation album — all 32 photos">
+        <span class="work-frame wf-wide" style="display:block">
+          <img draggable="false" src="assets/8dbf88812ca2b033.jpg"
+               srcset="assets/84eb6b240df59058.jpg 360w, assets/8dbf88812ca2b033.jpg 640w, assets/f3a863d54ca9dd1f.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 720px" data-full="assets/3319ef2b1cd1187f.jpg"
+               alt="A group of graduates in black and red gowns posing together at the Southeast 9th Convocation"
+               width="1600" height="954" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Together at Last</span><span class="cap-cat">Convocation</span></span>
+      </button>
+
+      <button class="work-item w8 reveal" type="button" data-open-album="tanzila" data-session="s1"
+              aria-label="Open the Portrait album — Golden Hour, 18 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/596990bfe7cd62f0.jpg"
+               srcset="assets/03c1f4e78faf7ddc.jpg 360w, assets/596990bfe7cd62f0.jpg 640w, assets/d1343b60474ed049.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 360px" data-full="assets/5a8beace75c0c460.jpg"
+               alt="Tanzila leaning on the window bars of a train, looking out"
+               width="1201" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">The Train Window</span><span class="cap-cat">Portrait</span></span>
+      </button>
+
+      <button class="work-item w9 reveal" type="button" data-open-album="tournament"
+              aria-label="Open the Tournament album — all 21 photos">
+        <span class="work-frame wf-wide" style="display:block">
+          <img draggable="false" src="assets/45464f4c61f25b42.jpg"
+               srcset="assets/9386ee5e361a6a84.jpg 360w, assets/45464f4c61f25b42.jpg 640w, assets/7b2557cfd8ba0811.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 640px" data-full="assets/f1a1059ebd07c403.jpg"
+               alt="Young players celebrating a goal in front of the goalpost at Dhaka Tiki Taka 2025"
+               width="1600" height="1066" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Goal!</span><span class="cap-cat">Tournament</span></span>
+      </button>
+
+      <button class="work-item w10 reveal" type="button" data-open-album="convocation"
+              aria-label="Open the Convocation album — all 32 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/7b66fa14f0454b80.jpg"
+               srcset="assets/d1fa9f200506fc61.jpg 360w, assets/7b66fa14f0454b80.jpg 601w, assets/22ea5dea2764ce19.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 360px" data-full="assets/8bd7c36524b532d3.jpg"
+               alt="A graduate raising her cap outdoors beside a hedge at the Southeast 9th Convocation"
+               width="1069" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Cap to the Sky</span><span class="cap-cat">Convocation</span></span>
+      </button>
+
+      <button class="work-item w11 reveal" type="button" data-open-album="tanzila" data-session="s1"
+              aria-label="Open the Portrait album — Golden Hour, 18 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/2b02c89e31f388f7.jpg"
+               srcset="assets/6806f90eca04805d.jpg 360w, assets/2b02c89e31f388f7.jpg 640w, assets/dc6f99073c132b7a.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/1f8b80f8cf4756df.jpg"
+               alt="A close portrait of Tanzila in warm window light"
+               width="1201" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Warm Light</span><span class="cap-cat">Portrait</span></span>
+      </button>
+
+      <button class="work-item w12 reveal" type="button" data-open-album="tournament"
+              aria-label="Open the Tournament album — all 21 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/8a8fa0e255238415.jpg"
+               srcset="assets/c5ac4d62b0b2411e.jpg 360w, assets/8a8fa0e255238415.jpg 640w, assets/51c40833a5c175b0.jpg 900w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/173867255f51116d.jpg"
+               alt="A young player on the ball during a match at Dhaka Tiki Taka 2025"
+               width="949" height="1186" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">On the Ball</span><span class="cap-cat">Tournament</span></span>
+      </button>
+
+      <button class="work-item w13 reveal" type="button" data-open-album="tanzila" data-session="s2"
+              aria-label="Open the Portrait album — Blue Hour, 5 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/59c4bf5d4675c3dd.jpg"
+               srcset="assets/1dc35bc9c700a8b4.jpg 360w, assets/59c4bf5d4675c3dd.jpg 400w, assets/f0931ed6a435cba8.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/91d95b06b62df109.jpg"
+               alt="Tanzila smiling with her hair flying in the air, wearing a blue and white patterned outfit"
+               width="1066" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">Wind in Her Hair</span><span class="cap-cat">Portrait</span></span>
+      </button>
+
+      <button class="work-item w14 reveal" type="button" data-open-album="convocation"
+              aria-label="Open the Convocation album — all 32 photos">
+        <span class="work-frame wf-tall" style="display:block">
+          <img draggable="false" src="assets/5e8cad1eabbfd828.jpg"
+               srcset="assets/d6bd37483da0c171.jpg 360w, assets/5e8cad1eabbfd828.jpg 601w, assets/37d4617c49948319.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 440px" data-full="assets/eb57c1b2d1271e10.jpg"
+               alt="A close portrait of a graduate in a black and red gown beside green foliage at the Southeast 9th Convocation"
+               width="1069" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="work-cap"><span class="cap-title">The Graduate</span><span class="cap-cat">Convocation</span></span>
+      </button>
+    </div>
+
+    <div class="work-more reveal">
+      <button type="button" data-open-albums>View All Albums</button>
     </div>
   </section>
 
-  <!-- SELECTED WORKS -->
+  <!-- QUOTE — the demo band -->
+  <section class="quote-band" aria-label="Philosophy">
+    <div class="reveal">
+      <blockquote>“A photograph is not taken.<br>It is <em>kept</em> — the second<br>before it disappears.”</blockquote>
+      <span class="quote-by">— The Silent Shutter</span>
+    </div>
+  </section>
+
+  <!-- ALBUMS — behind WORK: the album index, each album, and Cinematic -->
   <section id="works" aria-labelledby="works-h">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Portfolio</p>
-        <h2 id="works-h">Selected <em>Works</em></h2>
-      </div>
-      <p class="lede">Moments that stay — convocation, portrait and the game, told quietly. Open a story and stay a while.</p>
+    <button class="screen-close" id="works-close" type="button" aria-label="Close albums">✕</button>
+    <div class="sec-head">
+      <p class="kicker">Work</p>
+      <h2 id="works-h">The <em>Albums</em></h2>
+      <p class="lede">Every frame from every shoot — tap an album and stay a while.</p>
     </div>
 
-    <div class="chips" role="group" aria-label="Filter works by category">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Highlights</button>
+    <div class="chips" role="group" aria-label="Choose an album">
+      <button class="chip" type="button" data-filter="albums" aria-pressed="true">Albums</button>
       <button class="chip" type="button" data-filter="convocation" aria-pressed="false">Convocation</button>
       <button class="chip" type="button" data-filter="tournament" aria-pressed="false">Tournament</button>
       <button class="chip" type="button" data-filter="portrait" aria-pressed="false">Portrait</button>
       <button class="chip" type="button" data-filter="cinematic" aria-pressed="false">Cinematic</button>
+    </div>
+
+    <!-- Album index: what WORK opens. Each card goes to its
+         category screen, and from there into the full album. -->
+    <div class="album-index" id="album-index">
+      <button class="album-index-card" type="button" data-album-index="convocation"
+              aria-label="Open the Convocation album — Southeast 9th Convocation, 32 photos">
+        <span class="idx-cover" style="display:block">
+          <img draggable="false" src="assets/9f0c2ba281ef1ea8.jpg"
+               srcset="assets/9f0c2ba281ef1ea8.jpg 480w, assets/4743b83594b2f0b5.jpg 640w, assets/036ba5de55a354d4.jpg 800w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/d7ea1d494688cfc9.jpg"
+               alt="A graduate holding a phone reading Graduate toward the camera, a bouquet in her other arm"
+               width="1067" height="1600" loading="lazy" decoding="async">
+        </span>
+        <span class="idx-body">
+          <span class="idx-kicker">Convocation · 32 Frames</span>
+          <span class="idx-title">Southeast 9th Convocation</span>
+          <span class="idx-desc">Portraits, family moments, cap tosses and the celebration on stage.</span>
+          <span class="idx-cta">Open the album →</span>
+        </span>
+      </button>
+
+      <button class="album-index-card" type="button" data-album-index="tournament"
+              aria-label="Open the Tournament album — Dhaka Tiki Taka 2025, 21 photos">
+        <span class="idx-cover" style="display:block">
+          <img draggable="false" src="assets/048f6b1c957b4219.jpg"
+               srcset="assets/048f6b1c957b4219.jpg 480w, assets/316063421b17c148.jpg 640w, assets/1dd0682569f7ef78.jpg 1000w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/1c49cebad44a5e5f.jpg"
+               alt="A youth girls' football team in red jerseys posing together on the pitch at Dhaka Tiki Taka 2025"
+               width="1600" height="1067" loading="lazy" decoding="async">
+        </span>
+        <span class="idx-body">
+          <span class="idx-kicker">Tournament · 21 Frames</span>
+          <span class="idx-title">Dhaka Tiki Taka 2025</span>
+          <span class="idx-desc">First goals, pure emotion, medals and trophies — a full day of youth football.</span>
+          <span class="idx-cta">Open the album →</span>
+        </span>
+      </button>
+
+      <button class="album-index-card" type="button" data-album-index="portrait"
+              aria-label="Open the Portrait album — Tanzila, Golden Hour and Blue Hour, 23 photos">
+        <span class="idx-cover" style="display:block">
+          <img draggable="false" src="assets/84a565feb569b30c.jpg"
+               srcset="assets/84a565feb569b30c.jpg 480w, assets/da9fbae700cb0960.jpg 720w, assets/a4b7ec34ecf6f918.jpg 960w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/52c5aae6a2a4d1be.jpg"
+               alt="Tanzila standing on a pavement in a black saree with yellow floral patterns, smiling as she looks to the side"
+               width="1201" height="801" loading="lazy" decoding="async">
+        </span>
+        <span class="idx-body">
+          <span class="idx-kicker">Portrait · 23 Frames · 2 Stories</span>
+          <span class="idx-title">Tanzila — Golden Hour &amp; Blue Hour</span>
+          <span class="idx-desc">A black and gold saree by the train and under the trees, and another day in blue.</span>
+          <span class="idx-cta">Open the album →</span>
+        </span>
+      </button>
+
+      <button class="album-index-card" type="button" data-album-index="cinematic"
+              aria-label="Open Cinematic — 3 reels, including The Pakistani Spy">
+        <span class="idx-cover cine" style="display:block">
+          <img draggable="false" src="assets/68b341abe164ea89.jpg"
+               srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/c9eab51f2093c6e5.jpg"
+               alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, cinematic reel still"
+               width="720" height="1280" loading="lazy" decoding="async">
+        </span>
+        <span class="idx-body">
+          <span class="idx-kicker">Cinematic · 3 Reels</span>
+          <span class="idx-title">Cinematic Reels</span>
+          <span class="idx-desc">The Pakistani Spy, It's Okay and Every Silence Is Not Ego — quiet motion, honest mood.</span>
+          <span class="idx-cta">Watch the reels →</span>
+        </span>
+      </button>
     </div>
 
     <!-- Convocation album card: the only thing on the Convocation
@@ -1976,9 +2657,7 @@
           gallery.hidden = false;
           gallery.querySelectorAll(".frame").forEach(function(frame){
             var cats = (frame.getAttribute("data-cat") || "").split(" ");
-            frame.hidden = !(f === "all"
-              ? frame.getAttribute("data-featured") === "true"
-              : cats.indexOf(f) !== -1);
+            frame.hidden = cats.indexOf(f) === -1;
             if (!frame.hidden && f === "cinematic"){
               boost(frame.querySelector("img"), "high");
             }
@@ -2001,18 +2680,13 @@
         }
         var foot = document.getElementById("category-foot");
         if (foot){
-          foot.hidden = (f === "all");
+          foot.hidden = (f === "albums");
           var back = document.getElementById("category-back");
-          if (back) back.textContent = f === "cinematic"
-            ? "\u2190 Back to Cinematic" : "\u2190 Back to Highlights";
+          if (back) back.textContent = "\u2190 Back to Albums";
         }
-        if (f === "all"){
-          if (works) works.classList.remove("screen-view");
-          document.body.classList.remove("in-screen-view");
-          if (state.returnScrollY !== null) window.scrollTo(0, state.returnScrollY);
-        } else {
-          enter();
-        }
+        var idx = document.getElementById("album-index");
+        if (idx) idx.hidden = (f !== "albums");
+        enter();
       }
       function openAlbum(which){
         applyFilter(filterForAlbum[which]);
@@ -2099,10 +2773,36 @@
         if (window.__tssMainReady) return;
         var t = e.target;
         if (!t || !t.closest) return;
+        if (t.closest("[data-open-albums]")){
+          e.preventDefault(); applyFilter("albums"); return;
+        }
+        var idxCard = t.closest("[data-album-index]");
+        if (idxCard){ applyFilter(idxCard.getAttribute("data-album-index")); return; }
+        if (t.closest("#works-close")){
+          var wEl = document.getElementById("works");
+          if (wEl) wEl.classList.remove("screen-view", "album-open");
+          document.body.classList.remove("in-screen-view");
+          state.filter = null; state.album = null; state.session = null;
+          if (state.returnScrollY !== null){
+            window.scrollTo(0, state.returnScrollY);
+            state.returnScrollY = null;
+          }
+          return;
+        }
         var chip = t.closest(".chip");
         if (chip){ applyFilter(chip.getAttribute("data-filter")); return; }
         var story = t.closest("[data-open-album]");
-        if (story){ e.preventDefault(); openAlbum(story.getAttribute("data-open-album")); return; }
+        if (story){
+          e.preventDefault();
+          var wantedAlbum = story.getAttribute("data-open-album");
+          if (wantedAlbum === "cinematic"){ applyFilter("cinematic"); }
+          else {
+            openAlbum(wantedAlbum);
+            var sess = story.getAttribute("data-session");
+            if (sess && wantedAlbum === "tanzila"){ openSession(sess); }
+          }
+          return;
+        }
         var sessionCard = t.closest("[data-open-session]");
         if (sessionCard){ openSession(sessionCard.getAttribute("data-open-session")); return; }
         if (t.closest("[data-back-to-hub]")){ closeSession(); return; }
@@ -2112,8 +2812,8 @@
             : card.id === "open-convocation-album" ? "convocation" : "tournament");
           return;
         }
-        if (t.closest("#category-back")){ applyFilter("all"); return; }
-        if (t.closest(".album-back")){ applyFilter(state.filter || "all"); return; }
+        if (t.closest("#category-back")){ applyFilter("albums"); return; }
+        if (t.closest(".album-back")){ applyFilter(state.filter && state.filter !== "albums" ? state.filter : "albums"); return; }
         var thumb = t.closest("[data-video-thumb]");
         if (thumb){
           var shell = thumb.closest("[data-video-shell]");
@@ -2422,96 +3122,25 @@
            Story No. 02 above. The hero photo lives only at the front,
            not in All/Convocation. Portrait shows only Tanzila's model
            card; all 18 of her frames live inside her album. -->
-      <figure class="frame" data-cat="convocation-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Graduate">
-          <span class="shot"><img draggable="false" src="assets/cfda6da53ccb20f2.jpg" srcset="assets/cfda6da53ccb20f2.jpg 360w, assets/afc0d7bec90dd1bb.jpg 600w" sizes="(max-width:760px) 120px, 360px" data-full="assets/9bf4314f24f1ce84.jpg" alt="A graduate in a black and red gown holding a phone reading Graduate toward the camera, a bouquet in her other arm" width="1067" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Graduate</span><span class="c">Convocation</span></figcaption>
-      </figure>
+      <!-- Selected Work openers, chosen by Nirob from the premium
+           demo review: the close convocation portrait and the
+           seated golden-saree portrait lead the Highlights, in
+           place of the two demo frames he turned down. Both also
+           live in their albums; every earlier Highlight stays. -->
 
-      <figure class="frame frame-portrait" data-cat="portrait-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Tanzila — Framed by Branches">
-          <span class="shot"><img draggable="false" src="assets/3cf56cb4ddca46e7.jpg" srcset="assets/3cf56cb4ddca46e7.jpg 360w, assets/da3d599d549d5f51.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/6a5094fbbb041384.jpg" alt="Tanzila looking at the camera through a blurred tree branch" width="1201" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Tanzila — Framed by Branches</span><span class="c">Portrait</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Lifting the Trophy">
-          <span class="shot"><img draggable="false" src="assets/56533b244fa7f9c7.jpg" srcset="assets/56533b244fa7f9c7.jpg 360w, assets/70f0153d1aa62e9a.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/4b098593ca7d43f1.jpg" alt="Young champions lifting the trophy at the Dhaka Tiki Taka 2025 prize-giving" width="1600" height="1067" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Lifting the Trophy</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame" data-cat="convocation-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Southeast University Convocation, Dhaka">
-          <span class="shot"><img draggable="false" src="assets/cb066b4c25954a6e.jpg" srcset="assets/cb066b4c25954a6e.jpg 360w, assets/a8d4ebf7ea9f799f.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/1d430ff2d5a23266.jpg" alt="A graduate in cap and gown holding her Southeast University certificate folder in front of the green and red university bus" width="1600" height="1067" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Southeast University Convocation — Dhaka</span><span class="c">Convocation</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Friends on and off the Pitch">
-          <span class="shot"><img draggable="false" src="assets/13a756ea51611dd5.jpg" srcset="assets/13a756ea51611dd5.jpg 360w, assets/059fb513c5c6d3f9.jpg 600w" sizes="(max-width:760px) 120px, 360px" data-full="assets/3b1319f22250949c.jpg" alt="Friends on and off the pitch at Dhaka Tiki Taka 2025 — one friend riding on the other's shoulders, both flashing peace signs" width="1067" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Friends on and off the Pitch</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Tamim Iqbal &amp; Ayesha Siddiqa watching from the sidelines — Dhaka Tiki Taka 2025">
-          <span class="shot"><img draggable="false" src="assets/e7fde5b1542e380e.jpg" srcset="assets/e7fde5b1542e380e.jpg 360w, assets/58fe3a1c6e449f02.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/1eb0b2b023705547.jpg" alt="Tamim Iqbal and Ayesha Siddiqa watching from the sidelines at Dhaka Tiki Taka 2025, where their child was playing" width="1600" height="1080" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Tamim Iqbal &amp; Ayesha Siddiqa watching from the sidelines — Dhaka Tiki Taka 2025</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Player of the Final">
-          <span class="shot"><img draggable="false" src="assets/e88b593cbc39c8e7.jpg" srcset="assets/e88b593cbc39c8e7.jpg 360w, assets/1284638c58a304fb.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/cc52ec731ff08916.jpg" alt="The Player of the Final receiving his award at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Player of the Final</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Tabith Awal, President, Bangladesh Football Federation (BFF), at the Dhaka Tiki Taka 2025 prize-giving">
-          <span class="shot"><img draggable="false" src="assets/dacdf074853ecf16.jpg" srcset="assets/dacdf074853ecf16.jpg 360w, assets/566c6d714ed7ad9d.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/156da49c10ea98c9.jpg" alt="Tabith Awal, President of the Bangladesh Football Federation, speaking into a microphone at the Dhaka Tiki Taka 2025 prize-giving" width="1600" height="1067" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Tabith Awal, President, Bangladesh Football Federation (BFF), at the Dhaka Tiki Taka 2025 prize-giving</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame" data-cat="convocation-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Certificate in Hand">
-          <span class="shot"><img draggable="false" src="assets/9972be91bbe175e9.jpg" srcset="assets/9972be91bbe175e9.jpg 360w, assets/8b02ee5996838e32.jpg 601w" sizes="(max-width:760px) 120px, 360px" data-full="assets/e0487ff1497e7a4e.jpg" alt="A graduate in a black and red gown and cap holding her Southeast University certificate folder and a bouquet, smiling at the camera at the Southeast 9th Convocation" width="1069" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Certificate in Hand</span><span class="c">Convocation</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Hero of the Day">
-          <span class="shot"><img draggable="false" src="assets/dedf02d3b0fb69f8.jpg" srcset="assets/dedf02d3b0fb69f8.jpg 360w, assets/faacb295b83b1d78.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/81d678141bea102e.jpg" alt="Friends lifting a young hero onto their shoulders in celebration at Dhaka Tiki Taka 2025" width="1600" height="1067" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Hero of the Day</span><span class="c">Tournament</span></figcaption>
-      </figure>
 
-      <figure class="frame" data-cat="convocation-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Cap Raised High">
-          <span class="shot"><img draggable="false" src="assets/f4ad66c973e7b59d.jpg" srcset="assets/f4ad66c973e7b59d.jpg 360w, assets/5c2ed647c8b3e93c.jpg 601w" sizes="(max-width:760px) 120px, 360px" data-full="assets/f71c8b869eaaac4c.jpg" alt="A graduate raising her cap high before the blue 9th Convocation backdrop at Southeast University" width="1069" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Cap Raised High</span><span class="c">Convocation</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-portrait" data-cat="portrait-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Tanzila — The Turn">
-          <span class="shot"><img draggable="false" src="assets/71853622bd8486b3.jpg" srcset="assets/71853622bd8486b3.jpg 360w, assets/62ba30c465b33f5e.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/e4a3cdec7f862854.jpg" alt="Tanzila turning on the pavement, her black and gold saree flowing" width="1201" height="1600" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Tanzila — The Turn</span><span class="c">Portrait</span></figcaption>
-      </figure>
 
-      <figure class="frame frame-tournament" data-cat="tournament-featured" data-featured="true">
-        <button class="shot-btn" type="button" data-lightbox aria-label="Open larger view: Goal!">
-          <span class="shot"><img draggable="false" src="assets/9386ee5e361a6a84.jpg" srcset="assets/9386ee5e361a6a84.jpg 360w, assets/45464f4c61f25b42.jpg 640w" sizes="(max-width:760px) 120px, 360px" data-full="assets/f1a1059ebd07c403.jpg" alt="Young players celebrating a goal in front of the goalpost at Dhaka Tiki Taka 2025" width="1600" height="1066" loading="lazy" decoding="async"></span>
-        </button>
-        <figcaption><span class="t">Goal!</span><span class="c">Tournament</span></figcaption>
-      </figure>
+
+
 
       </div>
     </div>
@@ -2878,7 +3507,7 @@
          Portrait card screens — and it returns to the previous
          place on the main page. -->
     <div class="screen-foot" id="category-foot" hidden>
-      <button class="album-back" id="category-back" type="button">← Back to Highlights</button>
+      <button class="album-back" id="category-back" type="button">← Back to Albums</button>
     </div>
   </section>
 
@@ -2929,55 +3558,6 @@
         <a class="enquire" href="#book" data-service="Cinematic Reels">Enquire →</a>
       </article>
     </div>
-  </section>
-
-  <!-- CINEMATIC REELS -->
-  <section id="cinematic-reels" aria-labelledby="cinematic-reels-h">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">Cinematic Reels</p>
-        <h2 id="cinematic-reels-h">Cinematic <em>Reels</em></h2>
-      </div>
-      <p class="lede">Still frames hold a second. A cinematic reel holds the breath around it — a short, graded edit that turns a moment into a feeling.</p>
-    </div>
-
-    <figure class="film reveal">
-      <div class="video-shell" data-video-shell>
-        <video id="film-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
-                 data-poster="assets/10cb64f09bc4bbea.jpg"
-                 data-video-src="assets/d3fd7acf4a60be4c.mp4"
-                 aria-label="It's Okay, Everything Will Be Fine — a personal sad-theme cinematic reel by Nirob"></video>
-          <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: It's Okay, Everything Will Be Fine">
-            <img draggable="false" src="assets/de2e0e936b241ad9.jpg" srcset="assets/de2e0e936b241ad9.jpg 560w, assets/10cb64f09bc4bbea.jpg 1000w, assets/5efc97fc3303da74.jpg 1280w" sizes="(max-width:760px) 92vw, 900px" data-full="assets/5efc97fc3303da74.jpg" alt="It's Okay, Everything Will Be Fine — video thumbnail" loading="lazy" decoding="async">
-            <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </button>
-        <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
-        <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-        <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — playback speed and fullscreen">
-          <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
-        </button>
-        <div class="video-menu" data-video-menu hidden>
-          <p class="video-menu-title">Playback speed</p>
-          <div class="speed-row">
-            <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
-            <button class="speed-btn" type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
-            <button class="speed-btn is-current" type="button" data-speed="1" aria-pressed="true">1x</button>
-            <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
-            <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
-            <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-          </div>
-          <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
-        </div>
-      </div>
-      <figcaption>
-        <div>
-          <h3>It's Okay, <em>Everything Will Be Fine</em></h3>
-          <p>A personal cinematic reel by Nirob — a sad-theme piece about holding on until the light comes back. Tap play, sound on.</p>
-        </div>
-        <span class="film-meta">Personal Cinematic Reel · 0:42</span>
-      </figcaption>
-    </figure>
-
   </section>
 
   <!-- ABOUT -->
@@ -3183,23 +3763,28 @@
 
 <footer>
   <div class="foot-inner">
-    <img draggable="false" class="foot-logo" src="assets/4c368bd59bb1601e.png" alt="TSS . NIROB — Nirob's personal logo" width="220" height="232" loading="lazy" decoding="async">
-    <p class="foot-name">The Silent Shutter</p>
-    <p class="foot-place">Dhaka, Bangladesh</p>
+    <div class="foot-signoff">
+      <p class="foot-signoff-name">The Silent <span>Shutter</span></p>
+      <p class="foot-signoff-tag">Silent moments, honest stories.</p>
+      <div class="foot-signoff-rule" aria-hidden="true"></div>
+    </div>
+    <p class="foot-follow">Follow us on Instagram</p>
+    <a class="foot-handle" href="https://www.instagram.com/tss.nirob" target="_blank" rel="noopener" aria-label="The Silent Shutter on Instagram — @tss.nirob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@tss.nirob</a>
     <p class="foot-contact">
-      <span class="handle">@tss.nirob</span>
+      <a class="foot-wa" href="https://wa.me/8801946866309" target="_blank" rel="noopener" aria-label="Chat with Nirob on WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path transform="translate(7.2 7.2) scale(0.4)" stroke-width="4.2" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>WhatsApp</a>
       <span class="sep" aria-hidden="true">·</span>
-      <a href="https://api.whatsapp.com/send?phone=8801946866309&amp;text=Hi%20Nirob%2C%20I%20saw%20The%20Silent%20Shutter%20portfolio%20and%20want%20to%20ask%20about%20a%20shoot." target="_blank" rel="noopener">WhatsApp 01946-866309</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <a href="mailto:tss.nirob@gmail.com">tss.nirob@gmail.com</a>
+      <a class="foot-email" href="mailto:tss.nirob@gmail.com">tss.nirob@gmail.com</a>
     </p>
-    <div class="foot-rule" aria-hidden="true"></div>
-    <p class="foot-copy">© <span id="year">2026</span> The Silent Shutter. All rights reserved.</p>
+    <div class="foot-bottom">
+      <span class="foot-brand">The Silent Shutter <span id="year">2026</span></span>
+      <img draggable="false" class="foot-logo" src="assets/4c368bd59bb1601e.png" alt="TSS . NIROB — Nirob's personal logo" width="220" height="232" loading="lazy" decoding="async">
+      <a class="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 
 <nav class="bottombar" aria-label="Quick actions">
-  <a class="view" href="#works">View Work</a>
+  <a class="view" href="#works" data-open-albums>View Work</a>
   <a class="whatsapp" href="https://api.whatsapp.com/send?phone=8801946866309&amp;text=Hi%20Nirob%2C%20I%20saw%20The%20Silent%20Shutter%20portfolio%20and%20want%20to%20ask%20about%20a%20shoot." target="_blank" rel="noopener" aria-label="Chat with Nirob on WhatsApp, number 01946-866309">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     WhatsApp
@@ -3480,9 +4065,9 @@
      About territory. Above Stories (the hero) nothing is
      active. */
   var spySections = [
-    ["stories", "stories"], ["works", "work"],
-    ["services", "services"], ["cinematic-reels", "services"],
-    ["about", "about"], ["process", "about"],
+    ["selected", "work"],
+    ["services", "services"],
+    ["about", "services"], ["process", "services"],
     ["book", "book"]
   ].map(function(pair){
     return { el: document.getElementById(pair[0]), key: pair[1] };
@@ -3509,6 +4094,10 @@
         document.documentElement.scrollHeight - 4){
       currentKey = "book";
     }
+    var topbarEl = document.getElementById("topbar");
+    if (topbarEl){
+      topbarEl.classList.toggle("scrolled", window.scrollY > 40);
+    }
     setActiveNav(currentKey ? navByKey[currentKey] : null);
   }
   /* Any in-page link to a nav section lights that item at once —
@@ -3518,8 +4107,7 @@
      links light Work, and #book links (Check My Date, enquire
      links, bottom-bar Book) light Book. */
   var navByHash = {
-    "#stories": "stories", "#works": "work", "#services": "services",
-    "#about": "about", "#book": "book"
+    "#works": "work", "#services": "services", "#book": "book"
   };
   document.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener("click", function(){
@@ -3600,7 +4188,7 @@
   var tanzilaSessionOpen = null;
   var categoryFoot = document.getElementById("category-foot");
   var categoryBack = document.getElementById("category-back");
-  var currentFilter = "all";
+  var currentFilter = "albums";
   var inScreenView = false;
   var albumOpen = null;
   var returnScrollY = 0;
@@ -3611,10 +4199,10 @@
      Highlights (their albums already end with Back to
      Convocation / Back to Tournament / Back to Portrait). */
   var categoryBackLabels = {
-    convocation: "← Back to Highlights",
-    tournament: "← Back to Highlights",
-    portrait: "← Back to Highlights",
-    cinematic: "← Back to Cinematic"
+    convocation: "← Back to Albums",
+    tournament: "← Back to Albums",
+    portrait: "← Back to Albums",
+    cinematic: "← Back to Albums"
   };
   function jumpWindowTo(y){
     var de = document.documentElement;
@@ -3698,8 +4286,10 @@
         window.__tssActivate(img, "high");
       });
     }
+    var albumIndexEl = document.getElementById("album-index");
+    if (albumIndexEl){ albumIndexEl.hidden = currentFilter !== "albums"; }
     if (categoryFoot){
-      categoryFoot.hidden = !inScreenView || !!albumOpen || currentFilter === "all";
+      categoryFoot.hidden = !inScreenView || !!albumOpen || currentFilter === "albums";
       if (categoryBack && categoryBackLabels[currentFilter]){
         categoryBack.textContent = categoryBackLabels[currentFilter];
       }
@@ -3877,24 +4467,16 @@
          album, none scattered outside it (featured tournament
          tiles appear in Highlights only). Cinematic lives only
          under Cinematic. */
-      frame.hidden = !(f === "all"
-        ? frame.getAttribute("data-featured") === "true"
-        : cats.indexOf(f) !== -1);
+      frame.hidden = cats.indexOf(f) === -1;
       if (frame.hidden){
         var hiddenVideo = frame.querySelector("video");
         if (hiddenVideo && !hiddenVideo.paused){ hiddenVideo.pause(); }
       }
     });
-    if (f === "all"){
-      /* Back to the normal page, at the previous place. */
-      syncAlbums();
-      exitScreenView(wasInScreen && restoreOnExit !== false);
-    } else {
-      enterScreenView();
-      syncAlbums();
-      worksEl.scrollTop = 0;
-      setActiveNav(navByKey.work);
-    }
+    enterScreenView();
+    syncAlbums();
+    worksEl.scrollTop = 0;
+    setActiveNav(navByKey.work);
     boostVisibleGallery();
   }
   chips.forEach(function(chip){
@@ -3903,7 +4485,33 @@
     });
   });
   if (categoryBack){
-    categoryBack.addEventListener("click", function(){ applyFilter("all"); });
+    categoryBack.addEventListener("click", function(){ applyFilter("albums"); });
+  }
+  /* WORK (nav, Selected Work button, bottom bar) opens the
+     album index; an index card opens its category; the ✕
+     returns to the exact place on the page. */
+  document.querySelectorAll("[data-open-albums]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      applyFilter("albums");
+    });
+  });
+  document.querySelectorAll("[data-album-index]").forEach(function(card){
+    card.addEventListener("click", function(){
+      applyFilter(card.getAttribute("data-album-index"));
+    });
+  });
+  var worksClose = document.getElementById("works-close");
+  if (worksClose){
+    worksClose.addEventListener("click", function(){
+      currentFilter = "albums";
+      chips.forEach(function(c){
+        c.setAttribute("aria-pressed",
+          c.getAttribute("data-filter") === "albums" ? "true" : "false");
+      });
+      exitScreenView(true);
+      spyNav();
+    });
   }
   /* A link inside a category screen that points at another
      section (the Portrait screen's book-a-session link) leaves
@@ -3911,7 +4519,7 @@
   worksEl.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener("click", function(){
       if (inScreenView && link.getAttribute("href") !== "#works"){
-        applyFilter("all", false);
+        exitScreenView(false);
       }
     });
   });
@@ -3925,11 +4533,16 @@
     link.addEventListener("click", function(e){
       e.preventDefault();
       var wanted = link.getAttribute("data-open-album");
-      chips.forEach(function(chip){
-        if (chip.getAttribute("data-filter") === wanted){ chip.click(); }
-      });
+      if (wanted === "cinematic"){ applyFilter("cinematic"); return; }
+      var wantedFilter = wanted === "tanzila" ? "portrait" : wanted;
+      applyFilter(wantedFilter);
       if (wanted === "convocation"){ openConvAlbum(); }
       else if (wanted === "tournament"){ openAlbum(); }
+      else if (wanted === "tanzila"){
+        openTanzilaAlbum();
+        var sess = link.getAttribute("data-session");
+        if (sess){ openTanzilaSession(sess); }
+      }
     });
   });
 
@@ -3941,8 +4554,7 @@
      all behave as if the tap had happened just now. */
   window.__tssMainReady = true;
   var earlyState = window.__tssEarly;
-  if (earlyState && (earlyState.album
-      || (earlyState.filter && earlyState.filter !== "all"))){
+  if (earlyState && (earlyState.album || earlyState.filter)){
     var earlyFilter = earlyState.album
       ? { tanzila: "portrait", convocation: "convocation",
           tournament: "tournament" }[earlyState.album]
@@ -4747,6 +5359,25 @@
     }, { threshold: 0.1 });
     revealEls.forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+<script>
+/* Premium fade-in for gallery frames and album cards: each one
+   settles in smoothly the first time it scrolls into view.
+   Content is visible by default — this only adds the motion. */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll("#gallery .frame, .album-card, .album-grid .frame");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add("pm-in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+  els.forEach(function(el){ io.observe(el); });
 })();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>{if(!navigator.serviceWorker.controller&&!sessionStorage.getItem('tss-sw')){sessionStorage.setItem('tss-sw','1');location.reload()}})}</script></body>
