@@ -363,12 +363,12 @@
 
 <main id="top">
 
-  <!-- HERO — exactly the demo start, now a slider: six saree
+  <!-- HERO — exactly the demo start, now a slider: five saree
        portraits (Golden Hour) full-screen behind the name in
        huge serif, quiet gold labels, thin arrows and a serif
        counter low on the frame. The first photo loads first
        at high priority; right after first paint the other
-       five light web versions preload in parallel, so every
+       four light web versions preload in parallel, so every
        slide is ready before the slider reaches it. No logo. -->
   <header class="hero-premium" id="hero-slider"
           aria-roledescription="carousel"
@@ -389,31 +389,24 @@
              alt="Tanzila standing on a pavement in a black and gold saree, one hand in her hair">
       </div>
       <div class="hero-slide" data-i="2">
-        <img draggable="false" data-src="assets/f317896e4893267e.jpg"
-             data-srcset="assets/40a290e5d0cb10ee.jpg 720w, assets/f317896e4893267e.jpg 1080w"
-             sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1540" decoding="async"
-             style="object-position:46% 30%"
-             alt="Tanzila seated close to the camera, head tilted, in a black saree with blue and gold patterns">
-      </div>
-      <div class="hero-slide" data-i="3">
         <img draggable="false" data-src="assets/132cfa5431e5d413.jpg"
              data-srcset="assets/54f477724c336657.jpg 720w, assets/132cfa5431e5d413.jpg 1080w"
              sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1438" decoding="async"
              style="object-position:50% 42%"
              alt="Tanzila looking at the camera through a blurred tree branch">
       </div>
-      <div class="hero-slide" data-i="4">
+      <div class="hero-slide" data-i="3">
         <img draggable="false" data-src="assets/7f11a4bb75044232.jpg"
              data-srcset="assets/d9f2974a044a9b79.jpg 720w, assets/7f11a4bb75044232.jpg 1080w"
              sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1438" decoding="async"
-             style="object-position:60% 30%"
+             style="object-position:60% 12%"
              alt="Tanzila turning on the pavement, her black and gold saree flowing">
       </div>
-      <div class="hero-slide" data-i="5">
-        <img draggable="false" data-src="assets/930d8814ff39cbcd.jpg"
+      <div class="hero-slide" data-i="4">
+        <img class="hs-face-centre" draggable="false" data-src="assets/930d8814ff39cbcd.jpg"
              data-srcset="assets/ee6196cabecb2622.jpg 720w, assets/930d8814ff39cbcd.jpg 1080w"
              sizes="(max-width: 820px) 90vw, 100vw" width="1080" height="1439" decoding="async"
-             style="object-position:44% 36%"
+             style="object-position:14% 30%"
              alt="Tanzila holding her saree drape out beside an iron fence">
       </div>
     </div>
@@ -430,7 +423,7 @@
           <path d="M63 6H2M2 6l7.5-4.5M2 6l7.5 4.5"/>
         </svg>
       </button>
-      <p class="hs-count" aria-hidden="true"><span class="hs-cur">1</span><span class="hs-slash">/</span>6</p>
+      <p class="hs-count" aria-hidden="true"><span class="hs-cur">1</span><span class="hs-slash">/</span>5</p>
       <button class="hs-arrow hs-next" type="button" aria-label="Next photo">
         <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -441,7 +434,7 @@
   </header>
   <script>
   (function(){
-    /* Hero slider: six saree portraits behind the premium text.
+    /* Hero slider: five saree portraits behind the premium text.
        Auto-advances every ~4s, swipe/drag either way, holding
        pauses it, thin arrows + serif counter low on the frame.
        The first photo is eager at high priority; the rest
@@ -468,7 +461,7 @@
       c.setAttribute("aria-hidden", "true");
       var img = c.querySelector("img");
       if (img){
-        img.removeAttribute("class");
+        img.classList.remove("hero-img");
         img.alt = "";
         /* The clone shares its real slide's file: if that one
            is already fetched, point at it; otherwise leave the
@@ -517,7 +510,7 @@
     });
 
     /* Fetching: activate(i) asks for slide i (and its clone).
-       All five remaining slides are asked for in parallel
+       All four remaining slides are asked for in parallel
        right after first paint — the light phone files are
        only ~30-80KB each, so they land together instead of
        trailing in one by one behind the auto-advance. */
@@ -543,11 +536,11 @@
         img.removeAttribute("data-srcset");
       });
     }
-    /* Preload slides 2-6 in parallel right after first paint:
+    /* Preload slides 2-5 in parallel right after first paint:
        double rAF lands just past the opening frame, so slide 1
        (high priority) keeps its head start and the rest still
        start together — slide 2 high since auto reaches it
-       first, slides 3-6 auto. The timeout covers a hidden tab,
+       first, slides 3-5 auto. The timeout covers a hidden tab,
        where rAF is paused. */
     var preloadStarted = false;
     function preloadRest(){
@@ -2053,7 +2046,7 @@
     .scroll-cue{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:34px}
   }
 
-  /* Hero slider — six saree portraits sliding full-screen
+  /* Hero slider — five saree portraits sliding full-screen
      behind the same premium text. Controls sit low centre,
      clear of the phone bottom bar: thin long arrows and a
      serif counter, as Nirob marked in his screenshot. */
@@ -2066,6 +2059,16 @@
     overflow:hidden;background:#141310}
   .hero-premium .hero-slide img{position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;pointer-events:none}
+  /* Last slide: her face sits left of centre in the frame. On a
+     phone the sideways crop centres it (object-position); on a
+     wide screen cover leaves no sideways slack, so the photo
+     scales gently about the face and shifts right toward the
+     middle, still covering the frame edge to edge. */
+  @media(min-aspect-ratio:1/1){
+    .hero-premium .hero-slide img.hs-face-centre{
+      transform-origin:34% 20%;
+      transform:translateX(10%) scale(1.3)}
+  }
   .hero-premium .hero-content{pointer-events:none}
   .hs-controls{position:absolute;z-index:3;left:0;right:0;bottom:22px;
     display:flex;align-items:center;justify-content:center;
