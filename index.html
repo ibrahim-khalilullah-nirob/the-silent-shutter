@@ -1201,10 +1201,6 @@
     background:#000;
   }
   .film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-  /* Blue Hour, the vertical reel: a tall phone-like frame centred
-     in the section, full 9:16, nothing cropped away. */
-  .film.film-vertical{max-width:400px;margin-left:auto;margin-right:auto}
-  .film.film-vertical video{aspect-ratio:9/16;object-fit:cover}
   .film figcaption{
     display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;
     padding:22px 26px 24px;background:linear-gradient(165deg,#1a1915,#121214 70%);
@@ -1298,9 +1294,8 @@
     margin:0 0 10px;color:var(--gold-soft);
     font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
   }
-  .speed-row,.quality-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  .video-menu-title-quality{margin-top:16px}
-  /* Loading / buffering / quality notice: a small pill over the
+  .speed-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  /* Loading / buffering notice: a small pill over the
      video, so a slow connection reads as "loading", never as a
      broken black box. Pointer events pass through to the video. */
   .video-status{
@@ -2125,7 +2120,7 @@
           var video = shell && shell.querySelector("video");
           if (video){
             if (!video.getAttribute("src")){
-              video.setAttribute("src", video.getAttribute("data-src-smooth"));
+              video.setAttribute("src", video.getAttribute("data-video-src"));
               video.preload = "auto";
             }
             thumb.classList.add("is-loading");
@@ -2333,8 +2328,7 @@
         <div class="video-shell" data-video-shell>
           <video class="reel-video reel-vertical" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
                  data-poster="assets/68b341abe164ea89.jpg"
-                 data-src-clear="assets/05cd4b47b16def94.mp4"
-                 data-src-smooth="assets/2ee993a29dbc7cce.mp4"
+                 data-video-src="assets/05cd4b47b16def94.mp4"
                  aria-label="The Pakistani Spy — vertical cinematic reel, 30 seconds, with sound"></video>
           <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: The Pakistani Spy">
             <img draggable="false" src="assets/68b341abe164ea89.jpg" srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w" sizes="(max-width:760px) 180px, 380px" data-full="assets/c9eab51f2093c6e5.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
@@ -2342,7 +2336,7 @@
           </button>
           <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
           <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — playback speed and fullscreen">
             <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
           </button>
           <div class="video-menu" data-video-menu hidden>
@@ -2354,12 +2348,6 @@
               <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
               <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
               <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-            </div>
-            <p class="video-menu-title video-menu-title-quality">Quality</p>
-            <div class="quality-row">
-              <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
-              <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
-              <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
             </div>
             <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
           </div>
@@ -2370,8 +2358,7 @@
         <div class="video-shell" data-video-shell>
           <video class="reel-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
                  data-poster="assets/de2e0e936b241ad9.jpg"
-                 data-src-clear="assets/d3fd7acf4a60be4c.mp4"
-                 data-src-smooth="assets/b66290e646b369fa.mp4"
+                 data-video-src="assets/d3fd7acf4a60be4c.mp4"
                  aria-label="It's Okay, Everything Will Be Fine — cinematic reel, 42 seconds, with sound"></video>
           <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: It's Okay, Everything Will Be Fine">
             <img draggable="false" src="assets/de2e0e936b241ad9.jpg" srcset="assets/de2e0e936b241ad9.jpg 560w, assets/f59ad0740fdde574.jpg 900w" sizes="(max-width:760px) 180px, 380px" data-full="assets/5efc97fc3303da74.jpg" alt="It's Okay, Everything Will Be Fine — video thumbnail" loading="lazy" decoding="async">
@@ -2379,7 +2366,7 @@
           </button>
           <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
           <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — playback speed and fullscreen">
             <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
           </button>
           <div class="video-menu" data-video-menu hidden>
@@ -2391,12 +2378,6 @@
               <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
               <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
               <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-            </div>
-            <p class="video-menu-title video-menu-title-quality">Quality</p>
-            <div class="quality-row">
-              <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
-              <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
-              <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
             </div>
             <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
           </div>
@@ -2407,8 +2388,7 @@
         <div class="video-shell" data-video-shell>
           <video class="reel-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
                  data-poster="assets/b6b3e24788d87b51.jpg"
-                 data-src-clear="assets/5f64633b05043b52.mp4"
-                 data-src-smooth="assets/288dbba37a885ec7.mp4"
+                 data-video-src="assets/5f64633b05043b52.mp4"
                  aria-label="Every Silence Is Not Ego — cinematic reel, 24 seconds, with sound"></video>
           <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: Every Silence Is Not Ego">
             <img draggable="false" src="assets/b6b3e24788d87b51.jpg" srcset="assets/b6b3e24788d87b51.jpg 560w, assets/a90e45ec255596e0.jpg 900w" sizes="(max-width:760px) 180px, 380px" data-full="assets/5e04b0e5e1b0fa4f.jpg" alt="Every Silence Is Not Ego — video thumbnail" loading="lazy" decoding="async">
@@ -2416,7 +2396,7 @@
           </button>
           <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
           <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — playback speed and fullscreen">
             <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
           </button>
           <div class="video-menu" data-video-menu hidden>
@@ -2428,12 +2408,6 @@
               <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
               <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
               <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-            </div>
-            <p class="video-menu-title video-menu-title-quality">Quality</p>
-            <div class="quality-row">
-              <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
-              <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
-              <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
             </div>
             <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
           </div>
@@ -2970,17 +2944,16 @@
     <figure class="film reveal">
       <div class="video-shell" data-video-shell>
         <video id="film-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
-                 data-poster="assets/de2e0e936b241ad9.jpg"
-                 data-src-clear="assets/d3fd7acf4a60be4c.mp4"
-                 data-src-smooth="assets/b66290e646b369fa.mp4"
+                 data-poster="assets/10cb64f09bc4bbea.jpg"
+                 data-video-src="assets/d3fd7acf4a60be4c.mp4"
                  aria-label="It's Okay, Everything Will Be Fine — a personal sad-theme cinematic reel by Nirob"></video>
           <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: It's Okay, Everything Will Be Fine">
-            <img draggable="false" src="assets/de2e0e936b241ad9.jpg" srcset="assets/de2e0e936b241ad9.jpg 560w, assets/10cb64f09bc4bbea.jpg 1000w" sizes="(max-width:760px) 180px, 900px" data-full="assets/5efc97fc3303da74.jpg" alt="It's Okay, Everything Will Be Fine — video thumbnail" loading="lazy" decoding="async">
+            <img draggable="false" src="assets/de2e0e936b241ad9.jpg" srcset="assets/de2e0e936b241ad9.jpg 560w, assets/10cb64f09bc4bbea.jpg 1000w, assets/5efc97fc3303da74.jpg 1280w" sizes="(max-width:760px) 92vw, 900px" data-full="assets/5efc97fc3303da74.jpg" alt="It's Okay, Everything Will Be Fine — video thumbnail" loading="lazy" decoding="async">
             <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </button>
         <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
         <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-        <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+        <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — playback speed and fullscreen">
           <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
         </button>
         <div class="video-menu" data-video-menu hidden>
@@ -2992,12 +2965,6 @@
             <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
             <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
             <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-          </div>
-          <p class="video-menu-title video-menu-title-quality">Quality</p>
-          <div class="quality-row">
-            <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
-            <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
-            <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
           </div>
           <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
         </div>
@@ -3011,49 +2978,6 @@
       </figcaption>
     </figure>
 
-    <figure class="film film-vertical reveal">
-      <div class="video-shell" data-video-shell>
-        <video controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
-                 data-poster="assets/68b341abe164ea89.jpg"
-                 data-src-clear="assets/05cd4b47b16def94.mp4"
-                 data-src-smooth="assets/2ee993a29dbc7cce.mp4"
-                 aria-label="The Pakistani Spy — a vertical cinematic reel by Nirob"></video>
-          <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: The Pakistani Spy">
-            <img draggable="false" src="assets/68b341abe164ea89.jpg" srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w" sizes="(max-width:760px) 92vw, 400px" data-full="assets/c9eab51f2093c6e5.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
-            <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </button>
-        <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
-        <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
-        <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
-          <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
-        </button>
-        <div class="video-menu" data-video-menu hidden>
-          <p class="video-menu-title">Playback speed</p>
-          <div class="speed-row">
-            <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
-            <button class="speed-btn" type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
-            <button class="speed-btn is-current" type="button" data-speed="1" aria-pressed="true">1x</button>
-            <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
-            <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
-            <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
-          </div>
-          <p class="video-menu-title video-menu-title-quality">Quality</p>
-          <div class="quality-row">
-            <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
-            <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
-            <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
-          </div>
-          <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
-        </div>
-      </div>
-      <figcaption>
-        <div>
-          <h3>The Pakistani <em>Spy</em></h3>
-          <p>A vertical cinematic reel with a Pakistani vibe — shot tall, the way the moment was framed. Tap play, sound on.</p>
-        </div>
-        <span class="film-meta">Cinematic Reel · 0:30</span>
-      </figcaption>
-    </figure>
   </section>
 
   <!-- ABOUT -->
@@ -4168,21 +4092,15 @@
        poster attribute alone is unreliable in phone webviews).
        Tapping it plays; it returns when the video ends.
 
-       Quality: each reel ships in two encodes — Clear (full size)
-       and Smooth (512px, roughly a quarter of the bitrate, so it
-       streams on a slow phone connection instead of buffering).
-       Auto picks Smooth when the connection looks slow (or on a
-       narrow screen, where 640px already fills the tile), Clear
-       otherwise; the \u22ee menu can force either. If Clear stalls
-       for several seconds in Auto, it drops to Smooth by itself,
-       keeping the playback position. */
+       Quality is always high: each reel has one full-quality
+       encode and that is the only source ever attached — no
+       Auto/Smooth downgrade on a slow connection or a small
+       screen, and no quality choice in the menu. On a slow
+       connection the reel simply loads for longer, with the
+       poster and a Loading notice up until frames play. */
     var thumb = shell.querySelector("[data-video-thumb]");
     var statusEl = shell.querySelector("[data-video-status]");
-    var qualityBtns = Array.prototype.slice.call(shell.querySelectorAll("[data-quality]"));
-    var qualityMode = "auto";
-    var currentKind = null;
     var wantPlay = false;
-    var switching = false;
     var stallTimer = null;
     var statusTimer = null;
 
@@ -4199,75 +4117,6 @@
       if (statusTimer){ clearTimeout(statusTimer); statusTimer = null; }
       if (statusEl){ statusEl.hidden = true; }
     }
-    function connection(){
-      return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
-    }
-    function pickAutoKind(){
-      var conn = connection();
-      if (conn){
-        if (conn.saveData){ return "smooth"; }
-        var type = conn.effectiveType || "";
-        if (type === "slow-2g" || type === "2g" || type === "3g"){ return "smooth"; }
-        if (typeof conn.downlink === "number" && conn.downlink > 0){
-          /* Smooth unless the connection is known to be fast:
-             reported downlink is optimistic on weak mobile
-             networks, and a reel that starts at once beats a
-             sharper one stuck on Loading. */
-          return conn.downlink < 4 ? "smooth" : "clear";
-        }
-      }
-      /* No connection readout (Safari / some webviews): Smooth,
-         the lightest encode, is the default everywhere — it
-         starts fast on any connection, and Clear is one tap
-         away in the menu for anyone who wants it sharper. */
-      return "smooth";
-    }
-    function applyKind(kind, force){
-      var src = video.getAttribute(kind === "smooth" ? "data-src-smooth" : "data-src-clear");
-      if (!src){ return; }
-      if (!force && kind === currentKind && video.getAttribute("src") === src){ return; }
-      if (currentKind === null && !force){
-        currentKind = kind;
-        video.setAttribute("src", src);
-        return;
-      }
-      var resumeAt = video.currentTime || 0;
-      var resumePlay = wantPlay || !video.paused;
-      var rate = video.playbackRate || 1;
-      currentKind = kind;
-      switching = true;
-      video.setAttribute("src", src);
-      video.load();
-      var onMeta = function(){
-        video.removeEventListener("loadedmetadata", onMeta);
-        switching = false;
-        if (resumeAt > 0.25){
-          try { video.currentTime = resumeAt; } catch (e){}
-        }
-        video.playbackRate = rate;
-        if (resumePlay){ startPlayback(); }
-      };
-      video._pendingMeta = onMeta;
-      video.addEventListener("loadedmetadata", onMeta);
-    }
-    function setQuality(mode, announce){
-      qualityMode = mode;
-      qualityBtns.forEach(function(btn){
-        var current = btn.getAttribute("data-quality") === mode;
-        btn.classList.toggle("is-current", current);
-        btn.setAttribute("aria-pressed", current ? "true" : "false");
-      });
-      /* Before the first play there is no src at all and
-         nothing downloads — the choice is simply recorded and
-         honoured when play is pressed. */
-      if (video.getAttribute("src") || wantPlay){
-        applyKind(mode === "auto" ? pickAutoKind() : mode, false);
-      }
-      if (announce){
-        showStatus(mode === "smooth" ? "Smooth quality \u2014 faster loading"
-          : mode === "clear" ? "Clear quality" : "Auto quality", 2600);
-      }
-    }
     function clearStallTimer(){
       if (stallTimer){ clearTimeout(stallTimer); stallTimer = null; }
     }
@@ -4276,12 +4125,7 @@
       stallTimer = setTimeout(function(){
         stallTimer = null;
         if (!wantPlay || video.readyState >= 3){ return; }
-        if (qualityMode === "auto" && currentKind === "clear"){
-          showStatus("Slow connection \u2014 switching to Smooth\u2026");
-          applyKind("smooth", false);
-        } else {
-          showStatus("Slow connection \u2014 still loading\u2026");
-        }
+        showStatus("Slow connection \u2014 still loading\u2026");
       }, 7000);
     }
     function startPlayback(){
@@ -4297,26 +4141,19 @@
         video.setAttribute("poster", video.getAttribute("data-poster"));
       }
       if (!video.getAttribute("src")){
-        applyKind(qualityMode === "auto" ? pickAutoKind() : qualityMode,
-          false);
+        video.setAttribute("src", video.getAttribute("data-video-src"));
       } else if (video.error || video.networkState === 3){
         /* A previous load error leaves the element with no usable
-           source in some webviews — reload it before playing. */
-        applyKind(currentKind || pickAutoKind(), true);
-        return;
+           source in some webviews — reload the same high-quality
+           source before playing. */
+        video.setAttribute("src", video.getAttribute("data-video-src"));
+        video.load();
       }
       var started;
       try { started = video.play(); } catch (e){ started = null; }
       if (started && started.catch){
         started.catch(function(err){
-          if (switching){ return; }
           if (thumb){ thumb.classList.remove("is-loading"); }
-          /* Auto + Clear refused or failed: one retry on Smooth. */
-          if (qualityMode === "auto" && currentKind === "clear" && wantPlay){
-            showStatus("Slow connection \u2014 switching to Smooth\u2026");
-            applyKind("smooth", false);
-            return;
-          }
           wantPlay = false;
           if (!err || err.name !== "AbortError"){
             showStatus("Couldn\u2019t start \u2014 tap to retry", 4500);
@@ -4327,35 +4164,18 @@
       }
     }
 
-    qualityBtns.forEach(function(btn){
-      btn.addEventListener("click", function(){
-        setQuality(btn.getAttribute("data-quality"), true);
-      });
-    });
     /* Nothing of the video downloads until play is pressed:
        preload="none", no src and no poster in the markup, and
        no warm-up on any connection. The poster picture above
        the tile loads only when the Cinematic tab / reel
        section is actually reached, and startPlayback attaches
-       the chosen encode on the tap. */
-    var existingSrc = video.getAttribute("src");
-    if (existingSrc){
+       the high-quality encode on the tap. */
+    if (video.getAttribute("src")){
       /* Tapped before this script arrived: the early script
-         already started the lightest Smooth encode. Keep it
+         already started the high-quality encode. Keep it
          playing — never reset the source under the visitor. */
-      currentKind = existingSrc === video.getAttribute("data-src-smooth")
-        ? "smooth" : "clear";
       wantPlay = !video.paused;
       if (wantPlay && thumb){ thumb.hidden = true; }
-    }
-    var conn = connection();
-    if (conn && typeof conn.addEventListener === "function"){
-      conn.addEventListener("change", function(){
-        if (qualityMode === "auto" && video.getAttribute("src")
-            && !wantPlay && (video.currentTime || 0) === 0){
-          applyKind(pickAutoKind(), false);
-        }
-      });
     }
 
     if (thumb){
@@ -4385,7 +4205,7 @@
       if (video.readyState >= 3 && thumb){ thumb.hidden = true; }
     });
     video.addEventListener("pause", function(){
-      if (!switching){ wantPlay = false; }
+      wantPlay = false;
       clearStallTimer();
     });
     video.addEventListener("waiting", function(){
@@ -4409,20 +4229,10 @@
     });
     video.addEventListener("canplay", clearStallTimer);
     video.addEventListener("error", function(){
-      switching = false;
-      if (video._pendingMeta){
-        video.removeEventListener("loadedmetadata", video._pendingMeta);
-        video._pendingMeta = null;
-      }
       clearStallTimer();
       if (thumb){
         thumb.classList.remove("is-loading");
         thumb.hidden = false;
-      }
-      if (qualityMode === "auto" && currentKind === "clear" && wantPlay){
-        showStatus("Slow connection \u2014 switching to Smooth\u2026");
-        applyKind("smooth", false);
-        return;
       }
       wantPlay = false;
       showStatus("Couldn\u2019t load \u2014 tap to retry", 6000);
