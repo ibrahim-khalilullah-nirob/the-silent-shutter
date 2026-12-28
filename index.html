@@ -953,12 +953,12 @@
     display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
     overflow:hidden;border-radius:4px;border:1px solid var(--gold-dim);background:#000;
   }
-  /* Blue Hour is a vertical reel — it keeps its tall 9:16 frame
-     in the wall, never cropped down to landscape. */
-  .frame video.reel-video.reel-vertical{aspect-ratio:9/16}
+  /* The Pakistani Spy was stored rotated 90 degrees inside a
+     vertical container; the upright encode is landscape 16:9
+     like the other reels, so it uses the same frame above. */
   /* On desktop the Cinematic screen lays its three reels in one
-     row (tall Blue Hour beside the two landscape reels) instead
-     of masonry columns, which would strand an empty column. */
+     row instead of masonry columns, which would strand an
+     empty column. */
   @media(min-width:860px){
     #works[data-filter="cinematic"] .masonry{
       display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;
@@ -2320,11 +2320,11 @@
       <button class="work-item w6 reveal" type="button" data-open-album="cinematic"
               aria-label="Open Cinematic — watch The Pakistani Spy">
         <span class="work-frame wf-cine" style="display:block">
-          <img draggable="false" src="assets/f4a1cbbd645c9374.jpg"
-               srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w"
-               sizes="(max-width:819px) 92vw, 360px" data-full="assets/c9eab51f2093c6e5.jpg"
+          <img draggable="false" src="assets/8413de488f6ae798.jpg"
+               srcset="assets/620ecf0aea971489.jpg 640w, assets/8413de488f6ae798.jpg 996w, assets/3f102f5cd7060026.jpg 1280w"
+               sizes="(max-width:819px) 92vw, 360px" data-full="assets/3f102f5cd7060026.jpg"
                alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, cinematic reel still"
-               width="720" height="1280" loading="lazy" decoding="async">
+               width="1280" height="720" loading="lazy" decoding="async">
           <span class="play-badge" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
         </span>
         <span class="work-cap"><span class="cap-title">The Pakistani Spy</span><span class="cap-cat">Cinematic</span></span>
@@ -2514,11 +2514,11 @@
       <button class="album-index-card" type="button" data-album-index="cinematic"
               aria-label="Open Cinematic — 3 reels, including The Pakistani Spy">
         <span class="idx-cover cine" style="display:block">
-          <img draggable="false" src="assets/68b341abe164ea89.jpg"
-               srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w"
-               sizes="(max-width:819px) 92vw, 540px" data-full="assets/c9eab51f2093c6e5.jpg"
+          <img draggable="false" src="assets/620ecf0aea971489.jpg"
+               srcset="assets/620ecf0aea971489.jpg 640w, assets/8413de488f6ae798.jpg 996w, assets/3f102f5cd7060026.jpg 1280w"
+               sizes="(max-width:819px) 92vw, 540px" data-full="assets/3f102f5cd7060026.jpg"
                alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, cinematic reel still"
-               width="720" height="1280" loading="lazy" decoding="async">
+               width="1280" height="720" loading="lazy" decoding="async">
         </span>
         <span class="idx-body">
           <span class="idx-kicker">Cinematic · 3 Reels</span>
@@ -3029,12 +3029,12 @@
       <div class="masonry">
       <figure class="frame frame-film" data-cat="cinematic" hidden>
         <div class="video-shell" data-video-shell>
-          <video class="reel-video reel-vertical" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
-                 data-poster="assets/68b341abe164ea89.jpg"
-                 data-video-src="assets/05cd4b47b16def94.mp4"
-                 aria-label="The Pakistani Spy — vertical cinematic reel, 30 seconds, with sound"></video>
+          <video class="reel-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
+                 data-poster="assets/620ecf0aea971489.jpg"
+                 data-video-src="assets/9e3126400fa4ee30.mp4"
+                 aria-label="The Pakistani Spy — cinematic reel, 30 seconds, with sound"></video>
           <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: The Pakistani Spy">
-            <img draggable="false" src="assets/68b341abe164ea89.jpg" srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w" sizes="(max-width:760px) 180px, 380px" data-full="assets/c9eab51f2093c6e5.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
+            <img draggable="false" src="assets/620ecf0aea971489.jpg" srcset="assets/620ecf0aea971489.jpg 640w, assets/8413de488f6ae798.jpg 996w" sizes="(max-width:760px) 180px, 380px" data-full="assets/3f102f5cd7060026.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
             <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
           </button>
           <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
