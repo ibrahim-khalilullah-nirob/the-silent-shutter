@@ -1053,6 +1053,18 @@
     display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
     overflow:hidden;border-radius:4px;border:1px solid var(--gold-dim);background:#000;
   }
+  /* Blue Hour is a vertical reel — it keeps its tall 9:16 frame
+     in the wall, never cropped down to landscape. */
+  .frame video.reel-video.reel-vertical{aspect-ratio:9/16}
+  /* On desktop the Cinematic screen lays its three reels in one
+     row (tall Blue Hour beside the two landscape reels) instead
+     of masonry columns, which would strand an empty column. */
+  @media(min-width:860px){
+    #works[data-filter="cinematic"] .masonry{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;
+    }
+    #works[data-filter="cinematic"] .frame{margin-bottom:0}
+  }
   .frame figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;font-size:13px;color:var(--muted)}
   .frame figcaption .t{color:var(--cream);font-weight:600}
   .frame figcaption .c{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;padding-top:3px;white-space:nowrap}
@@ -1189,6 +1201,10 @@
     background:#000;
   }
   .film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  /* Blue Hour, the vertical reel: a tall phone-like frame centred
+     in the section, full 9:16, nothing cropped away. */
+  .film.film-vertical{max-width:400px;margin-left:auto;margin-right:auto}
+  .film.film-vertical video{aspect-ratio:9/16;object-fit:cover}
   .film figcaption{
     display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;
     padding:22px 26px 24px;background:linear-gradient(165deg,#1a1915,#121214 70%);
@@ -1984,7 +2000,10 @@
           boostVisible(vis);
         }
         var works = document.getElementById("works");
-        if (works) works.classList.remove("album-open");
+        if (works){
+          works.classList.remove("album-open");
+          works.setAttribute("data-filter", f);
+        }
         var foot = document.getElementById("category-foot");
         if (foot){
           foot.hidden = (f === "all");
@@ -2310,6 +2329,43 @@
 
     <div id="gallery">
       <div class="masonry">
+      <figure class="frame frame-film" data-cat="cinematic" hidden>
+        <div class="video-shell" data-video-shell>
+          <video class="reel-video reel-vertical" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
+                 data-poster="assets/68b341abe164ea89.jpg"
+                 data-src-clear="assets/05cd4b47b16def94.mp4"
+                 data-src-smooth="assets/2ee993a29dbc7cce.mp4"
+                 aria-label="The Pakistani Spy — vertical cinematic reel, 30 seconds, with sound"></video>
+          <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: The Pakistani Spy">
+            <img draggable="false" src="assets/68b341abe164ea89.jpg" srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w" sizes="(max-width:760px) 180px, 380px" data-full="assets/c9eab51f2093c6e5.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
+            <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+          <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
+          <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
+          <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+            <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
+          </button>
+          <div class="video-menu" data-video-menu hidden>
+            <p class="video-menu-title">Playback speed</p>
+            <div class="speed-row">
+              <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+              <button class="speed-btn" type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
+              <button class="speed-btn is-current" type="button" data-speed="1" aria-pressed="true">1x</button>
+              <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
+              <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+              <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
+            </div>
+            <p class="video-menu-title video-menu-title-quality">Quality</p>
+            <div class="quality-row">
+              <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
+              <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
+              <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
+            </div>
+            <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
+          </div>
+        </div>
+        <figcaption><span class="t">The Pakistani Spy</span><span class="c">Cinematic</span></figcaption>
+      </figure>
       <figure class="frame frame-film" data-cat="cinematic" hidden>
         <div class="video-shell" data-video-shell>
           <video class="reel-video" controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
@@ -2952,6 +3008,50 @@
           <p>A personal cinematic reel by Nirob — a sad-theme piece about holding on until the light comes back. Tap play, sound on.</p>
         </div>
         <span class="film-meta">Personal Cinematic Reel · 0:42</span>
+      </figcaption>
+    </figure>
+
+    <figure class="film film-vertical reveal">
+      <div class="video-shell" data-video-shell>
+        <video controls controlsList="nodownload" oncontextmenu="return false" playsinline preload="none"
+                 data-poster="assets/68b341abe164ea89.jpg"
+                 data-src-clear="assets/05cd4b47b16def94.mp4"
+                 data-src-smooth="assets/2ee993a29dbc7cce.mp4"
+                 aria-label="The Pakistani Spy — a vertical cinematic reel by Nirob"></video>
+          <button class="video-thumb thumb-contain" type="button" data-video-thumb aria-label="Play video: The Pakistani Spy">
+            <img draggable="false" src="assets/68b341abe164ea89.jpg" srcset="assets/68b341abe164ea89.jpg 360w, assets/f4a1cbbd645c9374.jpg 560w, assets/c9eab51f2093c6e5.jpg 720w" sizes="(max-width:760px) 92vw, 400px" data-full="assets/c9eab51f2093c6e5.jpg" alt="The Pakistani Spy — Tanzila in a black scarf against soft green bokeh, video thumbnail" loading="lazy" decoding="async">
+            <span class="thumb-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+        <span class="video-status" data-video-status role="status" aria-live="polite" hidden></span>
+        <button class="video-exit-btn" type="button" data-video-exit hidden>✕ Exit fullscreen</button>
+        <button class="video-menu-btn" type="button" data-video-menu-btn aria-haspopup="true" aria-expanded="false" aria-label="Video options — quality, playback speed and fullscreen">
+          <svg width="6" height="22" viewBox="0 0 6 22" aria-hidden="true"><circle cx="3" cy="3" r="2.6" fill="currentColor"/><circle cx="3" cy="11" r="2.6" fill="currentColor"/><circle cx="3" cy="19" r="2.6" fill="currentColor"/></svg>
+        </button>
+        <div class="video-menu" data-video-menu hidden>
+          <p class="video-menu-title">Playback speed</p>
+          <div class="speed-row">
+            <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0.5x</button>
+            <button class="speed-btn" type="button" data-speed="0.75" aria-pressed="false">0.75x</button>
+            <button class="speed-btn is-current" type="button" data-speed="1" aria-pressed="true">1x</button>
+            <button class="speed-btn" type="button" data-speed="1.25" aria-pressed="false">1.25x</button>
+            <button class="speed-btn" type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
+            <button class="speed-btn" type="button" data-speed="2" aria-pressed="false">2x</button>
+          </div>
+          <p class="video-menu-title video-menu-title-quality">Quality</p>
+          <div class="quality-row">
+            <button class="speed-btn is-current" type="button" data-quality="auto" aria-pressed="true">Auto</button>
+            <button class="speed-btn" type="button" data-quality="smooth" aria-pressed="false">Smooth</button>
+            <button class="speed-btn" type="button" data-quality="clear" aria-pressed="false">Clear</button>
+          </div>
+          <button class="video-fs-btn" type="button" data-video-fullscreen>⤢&nbsp; Fullscreen</button>
+        </div>
+      </div>
+      <figcaption>
+        <div>
+          <h3>The Pakistani <em>Spy</em></h3>
+          <p>A vertical cinematic reel with a Pakistani vibe — shot tall, the way the moment was framed. Tap play, sound on.</p>
+        </div>
+        <span class="film-meta">Cinematic Reel · 0:30</span>
       </figcaption>
     </figure>
   </section>
@@ -3659,7 +3759,7 @@
     tournAlbumCard.hidden = (currentFilter !== "tournament");
     tanzilaAlbumCard.hidden = (currentFilter !== "portrait");
     /* The tapped tab's own picture jumps the queue: its album
-       cover at high priority, or the two Cinematic posters.
+       cover at high priority, or the Cinematic posters.
        The album behind the cover stays native-lazy held (no
        layout box) until opened, so the cover gets the whole
        connection. */
@@ -3840,6 +3940,7 @@
     currentFilter = f;
     albumOpen = null;
     worksEl.classList.remove("album-open");
+    worksEl.setAttribute("data-filter", f);
     chips.forEach(function(c){
       c.setAttribute("aria-pressed",
         c.getAttribute("data-filter") === f ? "true" : "false");
